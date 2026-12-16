@@ -6,9 +6,8 @@ generator client {
   output   = "../generated/prisma"
 }
 
-
 datasource db {
-provider = "mongodb"
+  provider = "mongodb"
 }
 
 model Auth {
@@ -16,6 +15,7 @@ model Auth {
   username  String   @unique
   email     String   @unique
   password  String
+  role      Role     @default(ADMIN)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -25,25 +25,38 @@ model Auth {
 model Project {
   id              String          @id @default(auto()) @map("_id") @db.ObjectId
   title           String
-  slug            String?
-  summary         String?
+  slug            String?         @unique
+  subtitle        String?
   description     String
-  techStack       String[]        @default([])
+  fullDescription String?         @db.Text
   tags            String[]        @default([])
-  keyFeatures     String[]        
-  challenges      String[]        
-  repoFrontendUrl String?        
-  repoBackendUrl  String?       
-  liveUrl         String?         
+  techStack       String[]        @default([])
+  features        String[]        @default([])
+  challenges      String[]        @default([])
+  
+  // Media
   thumbnail       String?
-  gallery         String[]        @default([])
+  images          ProjectImage[]
+
+  // Links
+  repoFrontendUrl String?
+  repoBackendUrl  String?
+  liveUrl         String?
+
+  // Status & Visibility
   status          ProjectStatus   @default(COMPLETED)
-  isFeatured      Boolean         @default(true)
+  isFeatured      Boolean         @default(false)
   isPublished     Boolean         @default(true)
-  startDate      DateTime?
-  endDate            DateTime? 
+
+  // Timeline
+  startDate       DateTime?
+  endDate         DateTime?
+
+  // Relations
   category        ProjectCategory @relation(fields: [categoryId], references: [id])
   categoryId      String          @db.ObjectId
+
+  // Audit
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 
@@ -51,10 +64,25 @@ model Project {
   @@map("projects")
 }
 
+model ProjectImage {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  url       String
+  alt       String?
+  isPrimary Boolean   @default(false)
+  sortOrder Int       @default(0)
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String    @db.ObjectId
+  createdAt DateTime  @default(now())
+
+  @@index([projectId])
+}
+
 model ProjectCategory {
   id        String    @id @default(auto()) @map("_id") @db.ObjectId
   name      String    @unique
-  project   Project[]
+  slug      String    @unique
+  description String?
+  projects  Project[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
@@ -64,10 +92,13 @@ model ProjectCategory {
 model Skill {
   id              String        @id @default(auto()) @map("_id") @db.ObjectId
   name            String
-  icon            String
+  slug            String        @unique
+  icon            String?
+  description     String?
   level           SkillLevel
-  skillCategory   SkillCategory @relation(fields: [skillCategoryId], references: [id])
-  skillCategoryId String        @db.ObjectId
+  yearsOfExp      Int           @default(0)
+  category        SkillCategory @relation(fields: [categoryId], references: [id])
+  categoryId      String        @db.ObjectId
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
 
@@ -77,6 +108,8 @@ model Skill {
 model SkillCategory {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   name      String   @unique
+  slug      String   @unique
+  icon      String?
   skills    Skill[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -85,93 +118,132 @@ model SkillCategory {
 }
 
 model Timeline {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  type         EntryType
+  title        String
+  organization String
+  slug         String?        @unique
 
-  type          EntryType
-  title         String
-  organization  String
+  // Timeline periods
+  startDate    DateTime?
+  endDate      DateTime?
+  isCurrent    Boolean        @default(false)
 
-  startDate     String?
-  endDate       String?
-  isCurrent     Boolean  @default(false)
-  location      String?
-  description   String?
-  skills        String[]
-  tags          String[]
+  // Location
+  location     String?
+  country      String?
+
+  // Description & Skills
+  description  String?
+  skills       String[]       @default([])
+  tags         String[]       @default([])
 
   // Experience fields
   employmentType EmploymentType?
   companyType    CompanyType?
-  responsibilities String[]
-  achievements     String[]
+  responsibilities String[]     @default([])
+  achievements     String[]     @default([])
 
   // Education fields
   degree          String?
   fieldOfStudy    String?
   grade           String?
   resultType      ResultType?
-  activities      String[]
+  activities      String[]     @default([])
   institutionType InstitutionType?
 
   // Certification fields
   issuer          String?
   credentialId    String?
   credentialUrl   String?
-  issueDate       String?
-  expiryDate      String?
+  issueDate       DateTime?
+  expiryDate      DateTime?
   learningType    LearningType?
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
-    @@map("timelines")
+  @@map("timelines")
 }
 
 model Blog {
   id         String       @id @default(auto()) @map("_id") @db.ObjectId
-  thumbnail  String?
   title      String
-  content    String
+  slug       String       @unique
+  subtitle   String?
+  content    String       @db.Text
+  excerpt    String?      @db.Text
+  thumbnail  String?
+  images     BlogImage[]
+
   category   BlogCategory @relation(fields: [categoryId], references: [id])
   categoryId String       @db.ObjectId
+
+  tags       String[]     @default([])
   published  Boolean      @default(false)
+  featured   Boolean      @default(false)
+
   createdAt  DateTime     @default(now())
   updatedAt  DateTime     @updatedAt
 
   @@map("blogs")
 }
 
+model BlogImage {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  url       String
+  alt       String?
+  isPrimary Boolean    @default(false)
+  sortOrder Int        @default(0)
+  blog      Blog       @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  blogId    String     @db.ObjectId
+  createdAt DateTime   @default(now())
+
+  @@index([blogId])
+}
+
 model BlogCategory {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   name      String   @unique
+  slug      String   @unique
+  description String?
+  blogs     Blog[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  blog      Blog[]
 
   @@map("blogCategories")
 }
 
 model Resume {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String   @default("Current Resume")
   url       String   @unique
+  version   String   @default("1.0.0")
+  isCurrent Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("resume")
+  @@map("resumes")
+}
+
+enum Role {
+  ADMIN
+  USER
 }
 
 enum ProjectStatus {
-  COMPLETED  
-  IN_PROGRESS 
-  UPCOMING 
-  ON_HOLD     
-  ARCHIVED  
+  COMPLETED
+  IN_PROGRESS
+  UPCOMING
+  ON_HOLD
+  ARCHIVED
 }
 
 enum SkillLevel {
-  Junior
-  Intermediate
-  Expert
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
 }
 
 enum EntryType {
