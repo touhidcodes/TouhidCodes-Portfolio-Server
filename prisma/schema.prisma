@@ -117,6 +117,52 @@ model SkillCategory {
   @@map("skillCategories")
 }
 
+model Experience {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  company         String
+  companySlug     String   @unique
+  position        String
+  positionSlug    String   @unique
+  location        String
+  locationType    LocationType @default(ON_SITE)
+  workMode        WorkMode     @default(HYBRID)
+  startDate       DateTime
+  endDate         DateTime?
+  isCurrent       Boolean    @default(false)
+  description     String?    @db.Text
+  bulletPoints    ExperienceBulletPoint[]
+  skills          String[]   @default([])
+  achievements    String[]   @default([])
+  responsibilities String[]  @default([])
+  tags            String[]   @default([])
+  
+  // Company info
+  website         String?
+  industry        String?
+  companySize     String?
+  logo            String?
+
+  // Verification
+  isVerified      Boolean    @default(false)
+  isPublished     Boolean    @default(true)
+
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@map("experiences")
+}
+
+model ExperienceBulletPoint {
+  id            String     @id @default(auto()) @map("_id") @db.ObjectId
+  content       String     @db.Text
+  sortOrder     Int        @default(0)
+  experience    Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId  String     @db.ObjectId
+  createdAt     DateTime   @default(now())
+
+  @@index([experienceId])
+}
+
 model Timeline {
   id           String         @id @default(auto()) @map("_id") @db.ObjectId
   type         EntryType
@@ -137,12 +183,6 @@ model Timeline {
   description  String?
   skills       String[]       @default([])
   tags         String[]       @default([])
-
-  // Experience fields
-  employmentType EmploymentType?
-  companyType    CompanyType?
-  responsibilities String[]     @default([])
-  achievements     String[]     @default([])
 
   // Education fields
   degree          String?
@@ -246,25 +286,23 @@ enum SkillLevel {
   EXPERT
 }
 
+enum LocationType {
+  ON_SITE
+  REMOTE
+  HYBRID
+}
+
+enum WorkMode {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  FREELANCE
+}
+
 enum EntryType {
   EXPERIENCE
   EDUCATION
   CERTIFICATION
-}
-
-enum EmploymentType {
-  FULL_TIME
-  PART_TIME
-  INTERNSHIP
-  FREELANCE
-  CONTRACT
-}
-
-enum CompanyType {
-  STARTUP
-  AGENCY
-  PRODUCT
-  RESEARCH
 }
 
 enum ResultType {
