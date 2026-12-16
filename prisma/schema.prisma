@@ -10,6 +10,7 @@ datasource db {
   provider = "mongodb"
 }
 
+// ==================== AUTHENTICATION ====================
 model Auth {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   username  String   @unique
@@ -22,12 +23,13 @@ model Auth {
   @@map("auth")
 }
 
+// ==================== PROJECTS ====================
 model Project {
   id              String          @id @default(auto()) @map("_id") @db.ObjectId
   title           String
   slug            String?         @unique
   subtitle        String?
-  description     String
+  shortDescription String         @db.Text
   fullDescription String?         @db.Text
   tags            String[]        @default([])
   techStack       String[]        @default([])
@@ -42,6 +44,8 @@ model Project {
   repoFrontendUrl String?
   repoBackendUrl  String?
   liveUrl         String?
+  paperUrl        String?
+  videoUrl        String?
 
   // Status & Visibility
   status          ProjectStatus   @default(COMPLETED)
@@ -56,7 +60,6 @@ model Project {
   category        ProjectCategory @relation(fields: [categoryId], references: [id])
   categoryId      String          @db.ObjectId
 
-  // Audit
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 
@@ -82,6 +85,7 @@ model ProjectCategory {
   name      String    @unique
   slug      String    @unique
   description String?
+  icon      String?
   projects  Project[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -89,16 +93,18 @@ model ProjectCategory {
   @@map("projectCategories")
 }
 
+// ==================== SKILLS ====================
 model Skill {
   id              String        @id @default(auto()) @map("_id") @db.ObjectId
   name            String
   slug            String        @unique
   icon            String?
-  description     String?
+  description     String?       @db.Text
   level           SkillLevel
   yearsOfExp      Int           @default(0)
   category        SkillCategory @relation(fields: [categoryId], references: [id])
   categoryId      String        @db.ObjectId
+  isVerified      Boolean       @default(false)
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
 
@@ -117,6 +123,7 @@ model SkillCategory {
   @@map("skillCategories")
 }
 
+// ==================== EXPERIENCE ====================
 model Experience {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
   company         String
@@ -125,7 +132,7 @@ model Experience {
   positionSlug    String   @unique
   location        String
   locationType    LocationType @default(ON_SITE)
-  workMode        WorkMode     @default(HYBRID)
+  workMode        WorkMode     @default(FULL_TIME)
   startDate       DateTime
   endDate         DateTime?
   isCurrent       Boolean    @default(false)
@@ -136,13 +143,11 @@ model Experience {
   responsibilities String[]  @default([])
   tags            String[]   @default([])
   
-  // Company info
   website         String?
   industry        String?
   companySize     String?
   logo            String?
 
-  // Verification
   isVerified      Boolean    @default(false)
   isPublished     Boolean    @default(true)
 
@@ -163,49 +168,108 @@ model ExperienceBulletPoint {
   @@index([experienceId])
 }
 
-model Timeline {
-  id           String         @id @default(auto()) @map("_id") @db.ObjectId
-  type         EntryType
-  title        String
-  organization String
-  slug         String?        @unique
-
-  // Timeline periods
-  startDate    DateTime?
-  endDate      DateTime?
-  isCurrent    Boolean        @default(false)
-
-  // Location
-  location     String?
-  country      String?
-
-  // Description & Skills
-  description  String?
-  skills       String[]       @default([])
-  tags         String[]       @default([])
-
-  // Education fields
-  degree          String?
-  fieldOfStudy    String?
-  grade           String?
-  resultType      ResultType?
-  activities      String[]     @default([])
-  institutionType InstitutionType?
-
-  // Certification fields
-  issuer          String?
+// ==================== ACADEMIC (Consolidated: Research, Publications, Patents, Awards, Certifications) ====================
+model Academic {
+  id              String            @id @default(auto()) @map("_id") @db.ObjectId
+  type            AcademicType
+  title           String
+  slug            String            @unique
+  description     String?           @db.Text
+  content         String?           @db.Text // For detailed content
+  
+  // Common fields
+  authors         String[]          @default([])
+  date            DateTime?
+  isPublished     Boolean           @default(true)
+  isFeatured      Boolean           @default(false)
+  
+  // Location/Organization
+  organization    String?
+  location        String?
+  website         String?
+  
+  // Media
+  thumbnail       String?
+  images          AcademicImage[]
+  documents       AcademicDocument[]
+  
+  // Type-specific fields
+  // For PATENT
+  applicationNumber String?
+  patentNumber    String?
+  filingDate      DateTime?
+  publicationDate DateTime?
+  patentStatus    PatentStatus      @default(FILED)
+  assignee        String?
+  
+  // For PAPER/PUBLICATION
+  journal         String?
+  conference      String?
+  volume          String?
+  issue           String?
+  pages           String?
+  doi             String?           @unique
+  citationCount   Int               @default(0)
+  abstract        String?           @db.Text
+  
+  // For CERTIFICATION/EDUCATION
   credentialId    String?
   credentialUrl   String?
-  issueDate       DateTime?
+  issuer          String?
   expiryDate      DateTime?
-  learningType    LearningType?
+  grade           String?
+  resultType      ResultType?
+  fieldOfStudy    String?
+  
+  // Relations
+  category        AcademicCategory? @relation(fields: [categoryId], references: [id])
+  categoryId      String?           @db.ObjectId
+  
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
 
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-
-  @@map("timelines")
+  @@map("academics")
 }
 
+model AcademicImage {
+  id            String       @id @default(auto()) @map("_id") @db.ObjectId
+  url           String
+  alt           String?
+  isPrimary     Boolean      @default(false)
+  sortOrder     Int          @default(0)
+  academic      Academic     @relation(fields: [academicId], references: [id], onDelete: Cascade)
+  academicId    String       @db.ObjectId
+  createdAt     DateTime     @default(now())
+
+  @@index([academicId])
+}
+
+model AcademicDocument {
+  id            String       @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  url           String
+  type          DocumentType
+  academic      Academic     @relation(fields: [academicId], references: [id], onDelete: Cascade)
+  academicId    String       @db.ObjectId
+  createdAt     DateTime     @default(now())
+
+  @@index([academicId])
+}
+
+model AcademicCategory {
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  name        String       @unique
+  slug        String       @unique
+  description String?
+  icon        String?
+  academics   Academic[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@map("academicCategories")
+}
+
+// ==================== BLOGS ====================
 model Blog {
   id         String       @id @default(auto()) @map("_id") @db.ObjectId
   title      String
@@ -254,11 +318,12 @@ model BlogCategory {
   @@map("blogCategories")
 }
 
+// ==================== RESUME ====================
 model Resume {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   title     String   @default("Current Resume")
-  url       String   @unique
   version   String   @default("1.0.0")
+  url       String   @unique
   isCurrent Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -266,6 +331,17 @@ model Resume {
   @@map("resumes")
 }
 
+// ==================== PORTFOLIO SETTINGS ====================
+model PortfolioSettings {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("portfolioSettings")
+}
+
+// ==================== ENUMS ====================
 enum Role {
   ADMIN
   USER
@@ -284,6 +360,7 @@ enum SkillLevel {
   INTERMEDIATE
   ADVANCED
   EXPERT
+  MASTER
 }
 
 enum LocationType {
@@ -297,29 +374,45 @@ enum WorkMode {
   PART_TIME
   CONTRACT
   FREELANCE
+  INTERNSHIP
 }
 
-enum EntryType {
-  EXPERIENCE
-  EDUCATION
+enum AcademicType {
+  RESEARCH_PAPER
+  JOURNAL_ARTICLE
+  CONFERENCE_PAPER
+  PATENT
+  PATENT_APPLICATION
+  AWARD
+  HONOR
   CERTIFICATION
+  EDUCATION
+  TRAINING
+  WORKSHOP
+}
+
+enum PatentStatus {
+  DRAFT
+  FILED
+  PENDING
+  GRANTED
+  ABANDONED
+  EXPIRED
+}
+
+enum DocumentType {
+  PDF
+  DOC
+  DOCX
+  PNG
+  JPG
+  JPEG
+  ZIP
 }
 
 enum ResultType {
   CGPA
   GPA
   PERCENTAGE
-}
-
-enum InstitutionType {
-  SCHOOL
-  COLLEGE
-  UNIVERSITY
-}
-
-enum LearningType {
-  COURSE
-  BOOTCAMP
-  WORKSHOP
-  TRAINING
+  GRADE
 }
