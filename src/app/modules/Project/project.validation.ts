@@ -1,4 +1,4 @@
-import { ProjectStatus } from "@prisma/client";
+import { ProjectStatus } from "../../../../generated/prisma/enums";
 import { z } from "zod";
 
 // Mongo ObjectId validator

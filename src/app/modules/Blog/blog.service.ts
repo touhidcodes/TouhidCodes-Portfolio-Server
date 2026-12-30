@@ -1,4 +1,5 @@
-import { Blog } from "@prisma/client";
+import { slugify } from "../../utils/slugGenerator";
+import { Blog } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 
 const getBlogs = async () => {
@@ -29,12 +30,11 @@ const getBlogById = async (blogId: string): Promise<Blog | null> => {
 
 const createBlog = async (blogData: Blog) => {
   const { categoryId, ...data } = blogData;
+  data.slug ||= slugify(data.title);
   const result = await prisma.blog.create({
     data: {
       ...data,
-      category: {
-        connect: { id: categoryId },
-      },
+      category: { connect: { id: categoryId } },
     },
   });
   return result;
@@ -48,9 +48,7 @@ const updateBlog = async (blogId: string, blogData: Partial<Blog>) => {
     },
     data: {
       ...data,
-      category: {
-        connect: { id: categoryId },
-      },
+      category: categoryId ? { connect: { id: categoryId } } : undefined,
     },
   });
   return result;

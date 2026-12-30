@@ -1,11 +1,12 @@
-import { Skill } from "@prisma/client";
+import { slugify } from "../../utils/slugGenerator";
+import { Skill } from "../../../../generated/prisma/client";
 import { TGroupedSkills } from "../../interfaces/common";
 import { prisma } from "../../lib/prisma";
 
 const getSkills = async () => {
   const result = await prisma.skill.findMany({
     include: {
-      skillCategory: true,
+      category: true,
     },
     orderBy: {
       name: "asc",
@@ -18,11 +19,11 @@ const getSkills = async () => {
 const getGroupedSkills = async () => {
   const result = await prisma.skill.findMany({
     include: {
-      skillCategory: true,
+      category: true,
     },
     orderBy: [
       {
-        skillCategory: {
+        category: {
           name: "asc",
         },
       },
@@ -34,7 +35,7 @@ const getGroupedSkills = async () => {
 
   // Group skills by category name
   const groupedSkills: TGroupedSkills = result.reduce((acc, skill) => {
-    const categoryName = skill.skillCategory.name;
+    const categoryName = skill.category.name;
     if (!acc[categoryName]) {
       acc[categoryName] = [];
     }
@@ -47,13 +48,13 @@ const getGroupedSkills = async () => {
 
 const createSkill = async (skillData: Skill) => {
   const result = await prisma.skill.create({
-    data: skillData,
+    data: { ...skillData, slug: skillData.slug || slugify(skillData.name) },
   });
   return result;
 };
 
 const updateSkill = async (skillId: string, skillData: Partial<Skill>) => {
-  const { skillCategoryId, ...data } = skillData;
+  const { categoryId, ...data } = skillData;
 
   const result = await prisma.skill.update({
     where: {
@@ -61,11 +62,7 @@ const updateSkill = async (skillId: string, skillData: Partial<Skill>) => {
     },
     data: {
       ...data,
-      skillCategory: {
-        connect: {
-          id: skillCategoryId,
-        },
-      },
+      category: categoryId ? { connect: { id: categoryId } } : undefined,
     },
   });
 

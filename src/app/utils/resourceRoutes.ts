@@ -35,7 +35,7 @@ export const resourceControllers = <Shape extends z.ZodRawShape>(
   }),
   remove: catchAsync(async (req, res) => {
     await service.remove(objectId.parse(req.params.id));
-    sendResponse(res, { statusCode: 200, success: true, message: "Resource deleted" });
+    sendResponse(res, { statusCode: 200, success: true, message: "Resource deleted", data: null });
   }),
 });
 

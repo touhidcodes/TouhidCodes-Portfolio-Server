@@ -1,9 +1,10 @@
-import { ProjectCategory } from "@prisma/client";
+import { slugify } from "../../utils/slugGenerator";
+import { ProjectCategory } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 
 const createProjectCategory = async (categoryData: ProjectCategory) => {
   const result = await prisma.projectCategory.create({
-    data: categoryData,
+    data: { ...categoryData, slug: categoryData.slug || slugify(categoryData.name) },
   });
   return result;
 };

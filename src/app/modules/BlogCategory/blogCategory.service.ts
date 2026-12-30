@@ -1,9 +1,10 @@
-import { BlogCategory } from "@prisma/client";
+import { slugify } from "../../utils/slugGenerator";
+import { BlogCategory } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 
 const createBlogCategory = async (categoryData: BlogCategory) => {
   const result = await prisma.blogCategory.create({
-    data: categoryData,
+    data: { ...categoryData, slug: categoryData.slug || slugify(categoryData.name) },
   });
   return result;
 };

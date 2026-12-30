@@ -1,9 +1,10 @@
-import { SkillCategory } from "@prisma/client";
+import { slugify } from "../../utils/slugGenerator";
+import { SkillCategory } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 
 const createSkillCategory = async (categoryData: SkillCategory) => {
   const result = await prisma.skillCategory.create({
-    data: categoryData,
+    data: { ...categoryData, slug: categoryData.slug || slugify(categoryData.name) },
   });
   return result;
 };
@@ -17,7 +18,7 @@ const deleteSkillCategory = async (categoryId: string) => {
   await prisma.$transaction(async (transaction) => {
     await transaction.skill.deleteMany({
       where: {
-        skillCategoryId: categoryId,
+        categoryId: categoryId,
       },
     });
 

@@ -10,7 +10,7 @@ import { generateUniqueSlug } from "../../utils/slugGenerator";
 const getProjects = async () => {
   return prisma.project.findMany({
     orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-    include: { category: true },
+    include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };
 
@@ -18,7 +18,7 @@ const getProjects = async () => {
 const getProjectById = async (id: string) => {
   return prisma.project.findUnique({
     where: { id },
-    include: { category: true },
+    include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };
 
@@ -26,7 +26,7 @@ const getProjectById = async (id: string) => {
 const getProjectBySlug = async (slug: string) => {
   return prisma.project.findFirst({
     where: { slug },
-    include: { category: true },
+    include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };
 
@@ -45,15 +45,17 @@ const createProject = async (payload: TProjectPayload) => {
       title,
       slug,
 
-      description: rest.description as string,
+      shortDescription: rest.summary ?? rest.description ?? "",
+      fullDescription: rest.description,
 
       techStack: rest.techStack ?? [],
       tags: rest.tags ?? [],
-      keyFeatures: rest.keyFeatures ?? [],
+      features: rest.keyFeatures ?? [],
       challenges: rest.challenges ?? [],
-      gallery: rest.gallery ?? [],
+      images: { create: (rest.gallery ?? []).map((url, sortOrder) => ({ url, sortOrder })) },
 
       status: (rest.status as ProjectStatus) ?? ProjectStatus.COMPLETED,
+      repoFrontendUrl: rest.repoFrontendUrl, repoBackendUrl: rest.repoBackendUrl, liveUrl: rest.liveUrl, thumbnail: rest.thumbnail, startDate: rest.startDate, endDate: rest.endDate,
       isFeatured: rest.isFeatured ?? false,
       isPublished: rest.isPublished ?? true,
 
@@ -61,7 +63,7 @@ const createProject = async (payload: TProjectPayload) => {
         connect: { id: categoryId },
       },
     },
-    include: { category: true },
+    include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };
 
@@ -96,7 +98,7 @@ const updateProject = async (id: string, payload: UpdateProjectPayload) => {
   return prisma.project.update({
     where: { id },
     data: updateData,
-    include: { category: true },
+    include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };;
 

@@ -1,4 +1,4 @@
-import { Resume } from "@prisma/client";
+import { Resume } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 
 const createOrUpdateResume = async (resumeData: Resume) => {

@@ -7,10 +7,10 @@ const createSkillSchema = z.object({
         required_error: "Skill name is required",
       })
       .min(1, "Skill name cannot be empty"),
-    skillCategoryId: z.string({
+    categoryId: z.string({
       required_error: "Category ID is required",
     }),
-    level: z.enum(["Junior", "Intermediate", "Expert"], {
+    level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED", "EXPERT", "MASTER"], {
       required_error: "Skill level is required",
     }),
     icon: z.string({
@@ -22,8 +22,8 @@ const createSkillSchema = z.object({
 const updateSkillSchema = z.object({
   body: z.object({
     name: z.string().min(1, "Skill name cannot be empty").optional(),
-    skillCategoryId: z.string().optional(),
-    level: z.enum(["Junior", "Intermediate", "Expert"]).optional(),
+    categoryId: z.string().optional(),
+    level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED", "EXPERT", "MASTER"]).optional(),
     icon: z.string().min(1, "Icon cannot be empty").optional(),
     description: z.string().min(1, "Description cannot be empty").optional(),
   }),
