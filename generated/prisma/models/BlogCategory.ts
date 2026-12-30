@@ -27,6 +27,8 @@ export type AggregateBlogCategory = {
 export type BlogCategoryMinAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
+  description: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -34,6 +36,8 @@ export type BlogCategoryMinAggregateOutputType = {
 export type BlogCategoryMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
+  description: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,6 +45,8 @@ export type BlogCategoryMaxAggregateOutputType = {
 export type BlogCategoryCountAggregateOutputType = {
   id: number
   name: number
+  slug: number
+  description: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -50,6 +56,8 @@ export type BlogCategoryCountAggregateOutputType = {
 export type BlogCategoryMinAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  description?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -57,6 +65,8 @@ export type BlogCategoryMinAggregateInputType = {
 export type BlogCategoryMaxAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  description?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -64,6 +74,8 @@ export type BlogCategoryMaxAggregateInputType = {
 export type BlogCategoryCountAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  description?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -144,6 +156,8 @@ export type BlogCategoryGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type BlogCategoryGroupByOutputType = {
   id: string
   name: string
+  slug: string
+  description: string | null
   createdAt: Date
   updatedAt: Date
   _count: BlogCategoryCountAggregateOutputType | null
@@ -172,33 +186,41 @@ export type BlogCategoryWhereInput = {
   NOT?: Prisma.BlogCategoryWhereInput | Prisma.BlogCategoryWhereInput[]
   id?: Prisma.StringFilter<"BlogCategory"> | string
   name?: Prisma.StringFilter<"BlogCategory"> | string
+  slug?: Prisma.StringFilter<"BlogCategory"> | string
+  description?: Prisma.StringNullableFilter<"BlogCategory"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BlogCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BlogCategory"> | Date | string
-  blog?: Prisma.BlogListRelationFilter
+  blogs?: Prisma.BlogListRelationFilter
 }
 
 export type BlogCategoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  blog?: Prisma.BlogOrderByRelationAggregateInput
+  blogs?: Prisma.BlogOrderByRelationAggregateInput
 }
 
 export type BlogCategoryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   name?: string
+  slug?: string
   AND?: Prisma.BlogCategoryWhereInput | Prisma.BlogCategoryWhereInput[]
   OR?: Prisma.BlogCategoryWhereInput[]
   NOT?: Prisma.BlogCategoryWhereInput | Prisma.BlogCategoryWhereInput[]
+  description?: Prisma.StringNullableFilter<"BlogCategory"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BlogCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BlogCategory"> | Date | string
-  blog?: Prisma.BlogListRelationFilter
-}, "id" | "name">
+  blogs?: Prisma.BlogListRelationFilter
+}, "id" | "name" | "slug">
 
 export type BlogCategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BlogCategoryCountOrderByAggregateInput
@@ -212,6 +234,8 @@ export type BlogCategoryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BlogCategoryScalarWhereWithAggregatesInput | Prisma.BlogCategoryScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"BlogCategory"> | string
   name?: Prisma.StringWithAggregatesFilter<"BlogCategory"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"BlogCategory"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"BlogCategory"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BlogCategory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BlogCategory"> | Date | string
 }
@@ -219,48 +243,62 @@ export type BlogCategoryScalarWhereWithAggregatesInput = {
 export type BlogCategoryCreateInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  blog?: Prisma.BlogCreateNestedManyWithoutCategoryInput
+  blogs?: Prisma.BlogCreateNestedManyWithoutCategoryInput
 }
 
 export type BlogCategoryUncheckedCreateInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  blog?: Prisma.BlogUncheckedCreateNestedManyWithoutCategoryInput
+  blogs?: Prisma.BlogUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type BlogCategoryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  blog?: Prisma.BlogUpdateManyWithoutCategoryNestedInput
+  blogs?: Prisma.BlogUpdateManyWithoutCategoryNestedInput
 }
 
 export type BlogCategoryUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  blog?: Prisma.BlogUncheckedUpdateManyWithoutCategoryNestedInput
+  blogs?: Prisma.BlogUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type BlogCategoryCreateManyInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BlogCategoryUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlogCategoryUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -273,6 +311,8 @@ export type BlogCategoryScalarRelationFilter = {
 export type BlogCategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -280,6 +320,8 @@ export type BlogCategoryCountOrderByAggregateInput = {
 export type BlogCategoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -287,62 +329,72 @@ export type BlogCategoryMaxOrderByAggregateInput = {
 export type BlogCategoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type BlogCategoryCreateNestedOneWithoutBlogInput = {
-  create?: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogInput>
-  connectOrCreate?: Prisma.BlogCategoryCreateOrConnectWithoutBlogInput
+export type BlogCategoryCreateNestedOneWithoutBlogsInput = {
+  create?: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogsInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogsInput>
+  connectOrCreate?: Prisma.BlogCategoryCreateOrConnectWithoutBlogsInput
   connect?: Prisma.BlogCategoryWhereUniqueInput
 }
 
-export type BlogCategoryUpdateOneRequiredWithoutBlogNestedInput = {
-  create?: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogInput>
-  connectOrCreate?: Prisma.BlogCategoryCreateOrConnectWithoutBlogInput
-  upsert?: Prisma.BlogCategoryUpsertWithoutBlogInput
+export type BlogCategoryUpdateOneRequiredWithoutBlogsNestedInput = {
+  create?: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogsInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogsInput>
+  connectOrCreate?: Prisma.BlogCategoryCreateOrConnectWithoutBlogsInput
+  upsert?: Prisma.BlogCategoryUpsertWithoutBlogsInput
   connect?: Prisma.BlogCategoryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BlogCategoryUpdateToOneWithWhereWithoutBlogInput, Prisma.BlogCategoryUpdateWithoutBlogInput>, Prisma.BlogCategoryUncheckedUpdateWithoutBlogInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BlogCategoryUpdateToOneWithWhereWithoutBlogsInput, Prisma.BlogCategoryUpdateWithoutBlogsInput>, Prisma.BlogCategoryUncheckedUpdateWithoutBlogsInput>
 }
 
-export type BlogCategoryCreateWithoutBlogInput = {
+export type BlogCategoryCreateWithoutBlogsInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type BlogCategoryUncheckedCreateWithoutBlogInput = {
+export type BlogCategoryUncheckedCreateWithoutBlogsInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type BlogCategoryCreateOrConnectWithoutBlogInput = {
+export type BlogCategoryCreateOrConnectWithoutBlogsInput = {
   where: Prisma.BlogCategoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogInput>
+  create: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogsInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogsInput>
 }
 
-export type BlogCategoryUpsertWithoutBlogInput = {
-  update: Prisma.XOR<Prisma.BlogCategoryUpdateWithoutBlogInput, Prisma.BlogCategoryUncheckedUpdateWithoutBlogInput>
-  create: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogInput>
+export type BlogCategoryUpsertWithoutBlogsInput = {
+  update: Prisma.XOR<Prisma.BlogCategoryUpdateWithoutBlogsInput, Prisma.BlogCategoryUncheckedUpdateWithoutBlogsInput>
+  create: Prisma.XOR<Prisma.BlogCategoryCreateWithoutBlogsInput, Prisma.BlogCategoryUncheckedCreateWithoutBlogsInput>
   where?: Prisma.BlogCategoryWhereInput
 }
 
-export type BlogCategoryUpdateToOneWithWhereWithoutBlogInput = {
+export type BlogCategoryUpdateToOneWithWhereWithoutBlogsInput = {
   where?: Prisma.BlogCategoryWhereInput
-  data: Prisma.XOR<Prisma.BlogCategoryUpdateWithoutBlogInput, Prisma.BlogCategoryUncheckedUpdateWithoutBlogInput>
+  data: Prisma.XOR<Prisma.BlogCategoryUpdateWithoutBlogsInput, Prisma.BlogCategoryUncheckedUpdateWithoutBlogsInput>
 }
 
-export type BlogCategoryUpdateWithoutBlogInput = {
+export type BlogCategoryUpdateWithoutBlogsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type BlogCategoryUncheckedUpdateWithoutBlogInput = {
+export type BlogCategoryUncheckedUpdateWithoutBlogsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -353,11 +405,11 @@ export type BlogCategoryUncheckedUpdateWithoutBlogInput = {
  */
 
 export type BlogCategoryCountOutputType = {
-  blog: number
+  blogs: number
 }
 
 export type BlogCategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  blog?: boolean | BlogCategoryCountOutputTypeCountBlogArgs
+  blogs?: boolean | BlogCategoryCountOutputTypeCountBlogsArgs
 }
 
 /**
@@ -373,7 +425,7 @@ export type BlogCategoryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
 /**
  * BlogCategoryCountOutputType without action
  */
-export type BlogCategoryCountOutputTypeCountBlogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type BlogCategoryCountOutputTypeCountBlogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BlogWhereInput
 }
 
@@ -381,9 +433,11 @@ export type BlogCategoryCountOutputTypeCountBlogArgs<ExtArgs extends runtime.Typ
 export type BlogCategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
+  description?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  blog?: boolean | Prisma.BlogCategory$blogArgs<ExtArgs>
+  blogs?: boolean | Prisma.BlogCategory$blogsArgs<ExtArgs>
   _count?: boolean | Prisma.BlogCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["blogCategory"]>
 
@@ -392,24 +446,28 @@ export type BlogCategorySelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type BlogCategorySelectScalar = {
   id?: boolean
   name?: boolean
+  slug?: boolean
+  description?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BlogCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["blogCategory"]>
+export type BlogCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["blogCategory"]>
 export type BlogCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  blog?: boolean | Prisma.BlogCategory$blogArgs<ExtArgs>
+  blogs?: boolean | Prisma.BlogCategory$blogsArgs<ExtArgs>
   _count?: boolean | Prisma.BlogCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $BlogCategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BlogCategory"
   objects: {
-    blog: Prisma.$BlogPayload<ExtArgs>[]
+    blogs: Prisma.$BlogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    slug: string
+    description: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["blogCategory"]>
@@ -775,7 +833,7 @@ readonly fields: BlogCategoryFieldRefs;
  */
 export interface Prisma__BlogCategoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  blog<T extends Prisma.BlogCategory$blogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BlogCategory$blogArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blogs<T extends Prisma.BlogCategory$blogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BlogCategory$blogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -807,6 +865,8 @@ export interface Prisma__BlogCategoryClient<T, Null = never, ExtArgs extends run
 export interface BlogCategoryFieldRefs {
   readonly id: Prisma.FieldRef<"BlogCategory", 'String'>
   readonly name: Prisma.FieldRef<"BlogCategory", 'String'>
+  readonly slug: Prisma.FieldRef<"BlogCategory", 'String'>
+  readonly description: Prisma.FieldRef<"BlogCategory", 'String'>
   readonly createdAt: Prisma.FieldRef<"BlogCategory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BlogCategory", 'DateTime'>
 }
@@ -1179,9 +1239,9 @@ export type BlogCategoryAggregateRawArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * BlogCategory.blog
+ * BlogCategory.blogs
  */
-export type BlogCategory$blogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type BlogCategory$blogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Blog
    */

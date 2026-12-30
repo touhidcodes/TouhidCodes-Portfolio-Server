@@ -20,16 +20,30 @@ export type SkillModel = runtime.Types.Result.DefaultSelection<Prisma.$SkillPayl
 
 export type AggregateSkill = {
   _count: SkillCountAggregateOutputType | null
+  _avg: SkillAvgAggregateOutputType | null
+  _sum: SkillSumAggregateOutputType | null
   _min: SkillMinAggregateOutputType | null
   _max: SkillMaxAggregateOutputType | null
+}
+
+export type SkillAvgAggregateOutputType = {
+  yearsOfExp: number | null
+}
+
+export type SkillSumAggregateOutputType = {
+  yearsOfExp: number | null
 }
 
 export type SkillMinAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
   icon: string | null
+  description: string | null
   level: $Enums.SkillLevel | null
-  skillCategoryId: string | null
+  yearsOfExp: number | null
+  categoryId: string | null
+  isVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -37,9 +51,13 @@ export type SkillMinAggregateOutputType = {
 export type SkillMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
   icon: string | null
+  description: string | null
   level: $Enums.SkillLevel | null
-  skillCategoryId: string | null
+  yearsOfExp: number | null
+  categoryId: string | null
+  isVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,21 +65,37 @@ export type SkillMaxAggregateOutputType = {
 export type SkillCountAggregateOutputType = {
   id: number
   name: number
+  slug: number
   icon: number
+  description: number
   level: number
-  skillCategoryId: number
+  yearsOfExp: number
+  categoryId: number
+  isVerified: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
+export type SkillAvgAggregateInputType = {
+  yearsOfExp?: true
+}
+
+export type SkillSumAggregateInputType = {
+  yearsOfExp?: true
+}
+
 export type SkillMinAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
   icon?: true
+  description?: true
   level?: true
-  skillCategoryId?: true
+  yearsOfExp?: true
+  categoryId?: true
+  isVerified?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -69,9 +103,13 @@ export type SkillMinAggregateInputType = {
 export type SkillMaxAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
   icon?: true
+  description?: true
   level?: true
-  skillCategoryId?: true
+  yearsOfExp?: true
+  categoryId?: true
+  isVerified?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -79,9 +117,13 @@ export type SkillMaxAggregateInputType = {
 export type SkillCountAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
   icon?: true
+  description?: true
   level?: true
-  skillCategoryId?: true
+  yearsOfExp?: true
+  categoryId?: true
+  isVerified?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -125,6 +167,18 @@ export type SkillAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: SkillAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: SkillSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: SkillMinAggregateInputType
@@ -155,6 +209,8 @@ export type SkillGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   _count?: SkillCountAggregateInputType | true
+  _avg?: SkillAvgAggregateInputType
+  _sum?: SkillSumAggregateInputType
   _min?: SkillMinAggregateInputType
   _max?: SkillMaxAggregateInputType
 }
@@ -162,12 +218,18 @@ export type SkillGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type SkillGroupByOutputType = {
   id: string
   name: string
-  icon: string
+  slug: string
+  icon: string | null
+  description: string | null
   level: $Enums.SkillLevel
-  skillCategoryId: string
+  yearsOfExp: number
+  categoryId: string
+  isVerified: boolean
   createdAt: Date
   updatedAt: Date
   _count: SkillCountAggregateOutputType | null
+  _avg: SkillAvgAggregateOutputType | null
+  _sum: SkillSumAggregateOutputType | null
   _min: SkillMinAggregateOutputType | null
   _max: SkillMaxAggregateOutputType | null
 }
@@ -193,50 +255,68 @@ export type SkillWhereInput = {
   NOT?: Prisma.SkillWhereInput | Prisma.SkillWhereInput[]
   id?: Prisma.StringFilter<"Skill"> | string
   name?: Prisma.StringFilter<"Skill"> | string
-  icon?: Prisma.StringFilter<"Skill"> | string
+  slug?: Prisma.StringFilter<"Skill"> | string
+  icon?: Prisma.StringNullableFilter<"Skill"> | string | null
+  description?: Prisma.StringNullableFilter<"Skill"> | string | null
   level?: Prisma.EnumSkillLevelFilter<"Skill"> | $Enums.SkillLevel
-  skillCategoryId?: Prisma.StringFilter<"Skill"> | string
+  yearsOfExp?: Prisma.IntFilter<"Skill"> | number
+  categoryId?: Prisma.StringFilter<"Skill"> | string
+  isVerified?: Prisma.BoolFilter<"Skill"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Skill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Skill"> | Date | string
-  skillCategory?: Prisma.XOR<Prisma.SkillCategoryScalarRelationFilter, Prisma.SkillCategoryWhereInput>
+  category?: Prisma.XOR<Prisma.SkillCategoryScalarRelationFilter, Prisma.SkillCategoryWhereInput>
 }
 
 export type SkillOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   icon?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  skillCategoryId?: Prisma.SortOrder
+  yearsOfExp?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  skillCategory?: Prisma.SkillCategoryOrderByWithRelationInput
+  category?: Prisma.SkillCategoryOrderByWithRelationInput
 }
 
 export type SkillWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  slug?: string
   AND?: Prisma.SkillWhereInput | Prisma.SkillWhereInput[]
   OR?: Prisma.SkillWhereInput[]
   NOT?: Prisma.SkillWhereInput | Prisma.SkillWhereInput[]
   name?: Prisma.StringFilter<"Skill"> | string
-  icon?: Prisma.StringFilter<"Skill"> | string
+  icon?: Prisma.StringNullableFilter<"Skill"> | string | null
+  description?: Prisma.StringNullableFilter<"Skill"> | string | null
   level?: Prisma.EnumSkillLevelFilter<"Skill"> | $Enums.SkillLevel
-  skillCategoryId?: Prisma.StringFilter<"Skill"> | string
+  yearsOfExp?: Prisma.IntFilter<"Skill"> | number
+  categoryId?: Prisma.StringFilter<"Skill"> | string
+  isVerified?: Prisma.BoolFilter<"Skill"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Skill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Skill"> | Date | string
-  skillCategory?: Prisma.XOR<Prisma.SkillCategoryScalarRelationFilter, Prisma.SkillCategoryWhereInput>
-}, "id">
+  category?: Prisma.XOR<Prisma.SkillCategoryScalarRelationFilter, Prisma.SkillCategoryWhereInput>
+}, "id" | "slug">
 
 export type SkillOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   icon?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  skillCategoryId?: Prisma.SortOrder
+  yearsOfExp?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SkillCountOrderByAggregateInput
+  _avg?: Prisma.SkillAvgOrderByAggregateInput
   _max?: Prisma.SkillMaxOrderByAggregateInput
   _min?: Prisma.SkillMinOrderByAggregateInput
+  _sum?: Prisma.SkillSumOrderByAggregateInput
 }
 
 export type SkillScalarWhereWithAggregatesInput = {
@@ -245,9 +325,13 @@ export type SkillScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SkillScalarWhereWithAggregatesInput | Prisma.SkillScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Skill"> | string
   name?: Prisma.StringWithAggregatesFilter<"Skill"> | string
-  icon?: Prisma.StringWithAggregatesFilter<"Skill"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Skill"> | string
+  icon?: Prisma.StringNullableWithAggregatesFilter<"Skill"> | string | null
+  description?: Prisma.StringNullableWithAggregatesFilter<"Skill"> | string | null
   level?: Prisma.EnumSkillLevelWithAggregatesFilter<"Skill"> | $Enums.SkillLevel
-  skillCategoryId?: Prisma.StringWithAggregatesFilter<"Skill"> | string
+  yearsOfExp?: Prisma.IntWithAggregatesFilter<"Skill"> | number
+  categoryId?: Prisma.StringWithAggregatesFilter<"Skill"> | string
+  isVerified?: Prisma.BoolWithAggregatesFilter<"Skill"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Skill"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Skill"> | Date | string
 }
@@ -255,37 +339,53 @@ export type SkillScalarWhereWithAggregatesInput = {
 export type SkillCreateInput = {
   id?: string
   name: string
-  icon: string
+  slug: string
+  icon?: string | null
+  description?: string | null
   level: $Enums.SkillLevel
+  yearsOfExp?: number
+  isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  skillCategory: Prisma.SkillCategoryCreateNestedOneWithoutSkillsInput
+  category: Prisma.SkillCategoryCreateNestedOneWithoutSkillsInput
 }
 
 export type SkillUncheckedCreateInput = {
   id?: string
   name: string
-  icon: string
+  slug: string
+  icon?: string | null
+  description?: string | null
   level: $Enums.SkillLevel
-  skillCategoryId: string
+  yearsOfExp?: number
+  categoryId: string
+  isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type SkillUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  skillCategory?: Prisma.SkillCategoryUpdateOneRequiredWithoutSkillsNestedInput
+  category?: Prisma.SkillCategoryUpdateOneRequiredWithoutSkillsNestedInput
 }
 
 export type SkillUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
-  skillCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -293,26 +393,38 @@ export type SkillUncheckedUpdateInput = {
 export type SkillCreateManyInput = {
   id?: string
   name: string
-  icon: string
+  slug: string
+  icon?: string | null
+  description?: string | null
   level: $Enums.SkillLevel
-  skillCategoryId: string
+  yearsOfExp?: number
+  categoryId: string
+  isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type SkillUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SkillUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
-  skillCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -320,19 +432,31 @@ export type SkillUncheckedUpdateManyInput = {
 export type SkillCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   icon?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  skillCategoryId?: Prisma.SortOrder
+  yearsOfExp?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type SkillAvgOrderByAggregateInput = {
+  yearsOfExp?: Prisma.SortOrder
 }
 
 export type SkillMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   icon?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  skillCategoryId?: Prisma.SortOrder
+  yearsOfExp?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -340,11 +464,19 @@ export type SkillMaxOrderByAggregateInput = {
 export type SkillMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   icon?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  skillCategoryId?: Prisma.SortOrder
+  yearsOfExp?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type SkillSumOrderByAggregateInput = {
+  yearsOfExp?: Prisma.SortOrder
 }
 
 export type SkillListRelationFilter = {
@@ -361,89 +493,97 @@ export type EnumSkillLevelFieldUpdateOperationsInput = {
   set?: $Enums.SkillLevel
 }
 
-export type SkillCreateNestedManyWithoutSkillCategoryInput = {
-  create?: Prisma.XOR<Prisma.SkillCreateWithoutSkillCategoryInput, Prisma.SkillUncheckedCreateWithoutSkillCategoryInput> | Prisma.SkillCreateWithoutSkillCategoryInput[] | Prisma.SkillUncheckedCreateWithoutSkillCategoryInput[]
-  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutSkillCategoryInput | Prisma.SkillCreateOrConnectWithoutSkillCategoryInput[]
-  createMany?: Prisma.SkillCreateManySkillCategoryInputEnvelope
+export type SkillCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.SkillCreateWithoutCategoryInput, Prisma.SkillUncheckedCreateWithoutCategoryInput> | Prisma.SkillCreateWithoutCategoryInput[] | Prisma.SkillUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutCategoryInput | Prisma.SkillCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.SkillCreateManyCategoryInputEnvelope
   connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
 }
 
-export type SkillUncheckedCreateNestedManyWithoutSkillCategoryInput = {
-  create?: Prisma.XOR<Prisma.SkillCreateWithoutSkillCategoryInput, Prisma.SkillUncheckedCreateWithoutSkillCategoryInput> | Prisma.SkillCreateWithoutSkillCategoryInput[] | Prisma.SkillUncheckedCreateWithoutSkillCategoryInput[]
-  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutSkillCategoryInput | Prisma.SkillCreateOrConnectWithoutSkillCategoryInput[]
-  createMany?: Prisma.SkillCreateManySkillCategoryInputEnvelope
+export type SkillUncheckedCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.SkillCreateWithoutCategoryInput, Prisma.SkillUncheckedCreateWithoutCategoryInput> | Prisma.SkillCreateWithoutCategoryInput[] | Prisma.SkillUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutCategoryInput | Prisma.SkillCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.SkillCreateManyCategoryInputEnvelope
   connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
 }
 
-export type SkillUpdateManyWithoutSkillCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.SkillCreateWithoutSkillCategoryInput, Prisma.SkillUncheckedCreateWithoutSkillCategoryInput> | Prisma.SkillCreateWithoutSkillCategoryInput[] | Prisma.SkillUncheckedCreateWithoutSkillCategoryInput[]
-  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutSkillCategoryInput | Prisma.SkillCreateOrConnectWithoutSkillCategoryInput[]
-  upsert?: Prisma.SkillUpsertWithWhereUniqueWithoutSkillCategoryInput | Prisma.SkillUpsertWithWhereUniqueWithoutSkillCategoryInput[]
-  createMany?: Prisma.SkillCreateManySkillCategoryInputEnvelope
+export type SkillUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.SkillCreateWithoutCategoryInput, Prisma.SkillUncheckedCreateWithoutCategoryInput> | Prisma.SkillCreateWithoutCategoryInput[] | Prisma.SkillUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutCategoryInput | Prisma.SkillCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.SkillUpsertWithWhereUniqueWithoutCategoryInput | Prisma.SkillUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.SkillCreateManyCategoryInputEnvelope
   set?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
   disconnect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
   delete?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
   connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
-  update?: Prisma.SkillUpdateWithWhereUniqueWithoutSkillCategoryInput | Prisma.SkillUpdateWithWhereUniqueWithoutSkillCategoryInput[]
-  updateMany?: Prisma.SkillUpdateManyWithWhereWithoutSkillCategoryInput | Prisma.SkillUpdateManyWithWhereWithoutSkillCategoryInput[]
+  update?: Prisma.SkillUpdateWithWhereUniqueWithoutCategoryInput | Prisma.SkillUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.SkillUpdateManyWithWhereWithoutCategoryInput | Prisma.SkillUpdateManyWithWhereWithoutCategoryInput[]
   deleteMany?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[]
 }
 
-export type SkillUncheckedUpdateManyWithoutSkillCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.SkillCreateWithoutSkillCategoryInput, Prisma.SkillUncheckedCreateWithoutSkillCategoryInput> | Prisma.SkillCreateWithoutSkillCategoryInput[] | Prisma.SkillUncheckedCreateWithoutSkillCategoryInput[]
-  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutSkillCategoryInput | Prisma.SkillCreateOrConnectWithoutSkillCategoryInput[]
-  upsert?: Prisma.SkillUpsertWithWhereUniqueWithoutSkillCategoryInput | Prisma.SkillUpsertWithWhereUniqueWithoutSkillCategoryInput[]
-  createMany?: Prisma.SkillCreateManySkillCategoryInputEnvelope
+export type SkillUncheckedUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.SkillCreateWithoutCategoryInput, Prisma.SkillUncheckedCreateWithoutCategoryInput> | Prisma.SkillCreateWithoutCategoryInput[] | Prisma.SkillUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutCategoryInput | Prisma.SkillCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.SkillUpsertWithWhereUniqueWithoutCategoryInput | Prisma.SkillUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.SkillCreateManyCategoryInputEnvelope
   set?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
   disconnect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
   delete?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
   connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[]
-  update?: Prisma.SkillUpdateWithWhereUniqueWithoutSkillCategoryInput | Prisma.SkillUpdateWithWhereUniqueWithoutSkillCategoryInput[]
-  updateMany?: Prisma.SkillUpdateManyWithWhereWithoutSkillCategoryInput | Prisma.SkillUpdateManyWithWhereWithoutSkillCategoryInput[]
+  update?: Prisma.SkillUpdateWithWhereUniqueWithoutCategoryInput | Prisma.SkillUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.SkillUpdateManyWithWhereWithoutCategoryInput | Prisma.SkillUpdateManyWithWhereWithoutCategoryInput[]
   deleteMany?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[]
 }
 
-export type SkillCreateWithoutSkillCategoryInput = {
+export type SkillCreateWithoutCategoryInput = {
   id?: string
   name: string
-  icon: string
+  slug: string
+  icon?: string | null
+  description?: string | null
   level: $Enums.SkillLevel
+  yearsOfExp?: number
+  isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type SkillUncheckedCreateWithoutSkillCategoryInput = {
+export type SkillUncheckedCreateWithoutCategoryInput = {
   id?: string
   name: string
-  icon: string
+  slug: string
+  icon?: string | null
+  description?: string | null
   level: $Enums.SkillLevel
+  yearsOfExp?: number
+  isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type SkillCreateOrConnectWithoutSkillCategoryInput = {
+export type SkillCreateOrConnectWithoutCategoryInput = {
   where: Prisma.SkillWhereUniqueInput
-  create: Prisma.XOR<Prisma.SkillCreateWithoutSkillCategoryInput, Prisma.SkillUncheckedCreateWithoutSkillCategoryInput>
+  create: Prisma.XOR<Prisma.SkillCreateWithoutCategoryInput, Prisma.SkillUncheckedCreateWithoutCategoryInput>
 }
 
-export type SkillCreateManySkillCategoryInputEnvelope = {
-  data: Prisma.SkillCreateManySkillCategoryInput | Prisma.SkillCreateManySkillCategoryInput[]
+export type SkillCreateManyCategoryInputEnvelope = {
+  data: Prisma.SkillCreateManyCategoryInput | Prisma.SkillCreateManyCategoryInput[]
 }
 
-export type SkillUpsertWithWhereUniqueWithoutSkillCategoryInput = {
+export type SkillUpsertWithWhereUniqueWithoutCategoryInput = {
   where: Prisma.SkillWhereUniqueInput
-  update: Prisma.XOR<Prisma.SkillUpdateWithoutSkillCategoryInput, Prisma.SkillUncheckedUpdateWithoutSkillCategoryInput>
-  create: Prisma.XOR<Prisma.SkillCreateWithoutSkillCategoryInput, Prisma.SkillUncheckedCreateWithoutSkillCategoryInput>
+  update: Prisma.XOR<Prisma.SkillUpdateWithoutCategoryInput, Prisma.SkillUncheckedUpdateWithoutCategoryInput>
+  create: Prisma.XOR<Prisma.SkillCreateWithoutCategoryInput, Prisma.SkillUncheckedCreateWithoutCategoryInput>
 }
 
-export type SkillUpdateWithWhereUniqueWithoutSkillCategoryInput = {
+export type SkillUpdateWithWhereUniqueWithoutCategoryInput = {
   where: Prisma.SkillWhereUniqueInput
-  data: Prisma.XOR<Prisma.SkillUpdateWithoutSkillCategoryInput, Prisma.SkillUncheckedUpdateWithoutSkillCategoryInput>
+  data: Prisma.XOR<Prisma.SkillUpdateWithoutCategoryInput, Prisma.SkillUncheckedUpdateWithoutCategoryInput>
 }
 
-export type SkillUpdateManyWithWhereWithoutSkillCategoryInput = {
+export type SkillUpdateManyWithWhereWithoutCategoryInput = {
   where: Prisma.SkillScalarWhereInput
-  data: Prisma.XOR<Prisma.SkillUpdateManyMutationInput, Prisma.SkillUncheckedUpdateManyWithoutSkillCategoryInput>
+  data: Prisma.XOR<Prisma.SkillUpdateManyMutationInput, Prisma.SkillUncheckedUpdateManyWithoutCategoryInput>
 }
 
 export type SkillScalarWhereInput = {
@@ -452,42 +592,62 @@ export type SkillScalarWhereInput = {
   NOT?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[]
   id?: Prisma.StringFilter<"Skill"> | string
   name?: Prisma.StringFilter<"Skill"> | string
-  icon?: Prisma.StringFilter<"Skill"> | string
+  slug?: Prisma.StringFilter<"Skill"> | string
+  icon?: Prisma.StringNullableFilter<"Skill"> | string | null
+  description?: Prisma.StringNullableFilter<"Skill"> | string | null
   level?: Prisma.EnumSkillLevelFilter<"Skill"> | $Enums.SkillLevel
-  skillCategoryId?: Prisma.StringFilter<"Skill"> | string
+  yearsOfExp?: Prisma.IntFilter<"Skill"> | number
+  categoryId?: Prisma.StringFilter<"Skill"> | string
+  isVerified?: Prisma.BoolFilter<"Skill"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Skill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Skill"> | Date | string
 }
 
-export type SkillCreateManySkillCategoryInput = {
+export type SkillCreateManyCategoryInput = {
   id?: string
   name: string
-  icon: string
+  slug: string
+  icon?: string | null
+  description?: string | null
   level: $Enums.SkillLevel
+  yearsOfExp?: number
+  isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type SkillUpdateWithoutSkillCategoryInput = {
+export type SkillUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SkillUncheckedUpdateWithoutSkillCategoryInput = {
+export type SkillUncheckedUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SkillUncheckedUpdateManyWithoutSkillCategoryInput = {
+export type SkillUncheckedUpdateManyWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.EnumSkillLevelFieldUpdateOperationsInput | $Enums.SkillLevel
+  yearsOfExp?: Prisma.IntFieldUpdateOperationsInput | number
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -497,12 +657,16 @@ export type SkillUncheckedUpdateManyWithoutSkillCategoryInput = {
 export type SkillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
   icon?: boolean
+  description?: boolean
   level?: boolean
-  skillCategoryId?: boolean
+  yearsOfExp?: boolean
+  categoryId?: boolean
+  isVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  skillCategory?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["skill"]>
 
 
@@ -510,29 +674,37 @@ export type SkillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type SkillSelectScalar = {
   id?: boolean
   name?: boolean
+  slug?: boolean
   icon?: boolean
+  description?: boolean
   level?: boolean
-  skillCategoryId?: boolean
+  yearsOfExp?: boolean
+  categoryId?: boolean
+  isVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SkillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "icon" | "level" | "skillCategoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["skill"]>
+export type SkillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "icon" | "description" | "level" | "yearsOfExp" | "categoryId" | "isVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["skill"]>
 export type SkillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  skillCategory?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
 }
 
 export type $SkillPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Skill"
   objects: {
-    skillCategory: Prisma.$SkillCategoryPayload<ExtArgs>
+    category: Prisma.$SkillCategoryPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
-    icon: string
+    slug: string
+    icon: string | null
+    description: string | null
     level: $Enums.SkillLevel
-    skillCategoryId: string
+    yearsOfExp: number
+    categoryId: string
+    isVerified: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["skill"]>
@@ -898,7 +1070,7 @@ readonly fields: SkillFieldRefs;
  */
 export interface Prisma__SkillClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  skillCategory<T extends Prisma.SkillCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SkillCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__SkillCategoryClient<runtime.Types.Result.GetResult<Prisma.$SkillCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  category<T extends Prisma.SkillCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SkillCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__SkillCategoryClient<runtime.Types.Result.GetResult<Prisma.$SkillCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -930,9 +1102,13 @@ export interface Prisma__SkillClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface SkillFieldRefs {
   readonly id: Prisma.FieldRef<"Skill", 'String'>
   readonly name: Prisma.FieldRef<"Skill", 'String'>
+  readonly slug: Prisma.FieldRef<"Skill", 'String'>
   readonly icon: Prisma.FieldRef<"Skill", 'String'>
+  readonly description: Prisma.FieldRef<"Skill", 'String'>
   readonly level: Prisma.FieldRef<"Skill", 'SkillLevel'>
-  readonly skillCategoryId: Prisma.FieldRef<"Skill", 'String'>
+  readonly yearsOfExp: Prisma.FieldRef<"Skill", 'Int'>
+  readonly categoryId: Prisma.FieldRef<"Skill", 'String'>
+  readonly isVerified: Prisma.FieldRef<"Skill", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Skill", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Skill", 'DateTime'>
 }

@@ -26,33 +26,46 @@ export type AggregateBlog = {
 
 export type BlogMinAggregateOutputType = {
   id: string | null
-  thumbnail: string | null
   title: string | null
+  slug: string | null
+  subtitle: string | null
   content: string | null
+  excerpt: string | null
+  thumbnail: string | null
   categoryId: string | null
   published: boolean | null
+  featured: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type BlogMaxAggregateOutputType = {
   id: string | null
-  thumbnail: string | null
   title: string | null
+  slug: string | null
+  subtitle: string | null
   content: string | null
+  excerpt: string | null
+  thumbnail: string | null
   categoryId: string | null
   published: boolean | null
+  featured: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type BlogCountAggregateOutputType = {
   id: number
-  thumbnail: number
   title: number
+  slug: number
+  subtitle: number
   content: number
+  excerpt: number
+  thumbnail: number
   categoryId: number
+  tags: number
   published: number
+  featured: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -61,33 +74,46 @@ export type BlogCountAggregateOutputType = {
 
 export type BlogMinAggregateInputType = {
   id?: true
-  thumbnail?: true
   title?: true
+  slug?: true
+  subtitle?: true
   content?: true
+  excerpt?: true
+  thumbnail?: true
   categoryId?: true
   published?: true
+  featured?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type BlogMaxAggregateInputType = {
   id?: true
-  thumbnail?: true
   title?: true
+  slug?: true
+  subtitle?: true
   content?: true
+  excerpt?: true
+  thumbnail?: true
   categoryId?: true
   published?: true
+  featured?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type BlogCountAggregateInputType = {
   id?: true
-  thumbnail?: true
   title?: true
+  slug?: true
+  subtitle?: true
   content?: true
+  excerpt?: true
+  thumbnail?: true
   categoryId?: true
+  tags?: true
   published?: true
+  featured?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -167,11 +193,16 @@ export type BlogGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type BlogGroupByOutputType = {
   id: string
-  thumbnail: string | null
   title: string
+  slug: string
+  subtitle: string | null
   content: string
+  excerpt: string | null
+  thumbnail: string | null
   categoryId: string
+  tags: string[]
   published: boolean
+  featured: boolean
   createdAt: Date
   updatedAt: Date
   _count: BlogCountAggregateOutputType | null
@@ -199,50 +230,73 @@ export type BlogWhereInput = {
   OR?: Prisma.BlogWhereInput[]
   NOT?: Prisma.BlogWhereInput | Prisma.BlogWhereInput[]
   id?: Prisma.StringFilter<"Blog"> | string
-  thumbnail?: Prisma.StringNullableFilter<"Blog"> | string | null
   title?: Prisma.StringFilter<"Blog"> | string
+  slug?: Prisma.StringFilter<"Blog"> | string
+  subtitle?: Prisma.StringNullableFilter<"Blog"> | string | null
   content?: Prisma.StringFilter<"Blog"> | string
+  excerpt?: Prisma.StringNullableFilter<"Blog"> | string | null
+  thumbnail?: Prisma.StringNullableFilter<"Blog"> | string | null
   categoryId?: Prisma.StringFilter<"Blog"> | string
+  tags?: Prisma.StringNullableListFilter<"Blog">
   published?: Prisma.BoolFilter<"Blog"> | boolean
+  featured?: Prisma.BoolFilter<"Blog"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Blog"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Blog"> | Date | string
+  images?: Prisma.BlogImageListRelationFilter
   category?: Prisma.XOR<Prisma.BlogCategoryScalarRelationFilter, Prisma.BlogCategoryWhereInput>
 }
 
 export type BlogOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  excerpt?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  images?: Prisma.BlogImageOrderByRelationAggregateInput
   category?: Prisma.BlogCategoryOrderByWithRelationInput
 }
 
 export type BlogWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  slug?: string
   AND?: Prisma.BlogWhereInput | Prisma.BlogWhereInput[]
   OR?: Prisma.BlogWhereInput[]
   NOT?: Prisma.BlogWhereInput | Prisma.BlogWhereInput[]
-  thumbnail?: Prisma.StringNullableFilter<"Blog"> | string | null
   title?: Prisma.StringFilter<"Blog"> | string
+  subtitle?: Prisma.StringNullableFilter<"Blog"> | string | null
   content?: Prisma.StringFilter<"Blog"> | string
+  excerpt?: Prisma.StringNullableFilter<"Blog"> | string | null
+  thumbnail?: Prisma.StringNullableFilter<"Blog"> | string | null
   categoryId?: Prisma.StringFilter<"Blog"> | string
+  tags?: Prisma.StringNullableListFilter<"Blog">
   published?: Prisma.BoolFilter<"Blog"> | boolean
+  featured?: Prisma.BoolFilter<"Blog"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Blog"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Blog"> | Date | string
+  images?: Prisma.BlogImageListRelationFilter
   category?: Prisma.XOR<Prisma.BlogCategoryScalarRelationFilter, Prisma.BlogCategoryWhereInput>
-}, "id">
+}, "id" | "slug">
 
 export type BlogOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  excerpt?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BlogCountOrderByAggregateInput
@@ -255,118 +309,180 @@ export type BlogScalarWhereWithAggregatesInput = {
   OR?: Prisma.BlogScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BlogScalarWhereWithAggregatesInput | Prisma.BlogScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Blog"> | string
-  thumbnail?: Prisma.StringNullableWithAggregatesFilter<"Blog"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Blog"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Blog"> | string
+  subtitle?: Prisma.StringNullableWithAggregatesFilter<"Blog"> | string | null
   content?: Prisma.StringWithAggregatesFilter<"Blog"> | string
+  excerpt?: Prisma.StringNullableWithAggregatesFilter<"Blog"> | string | null
+  thumbnail?: Prisma.StringNullableWithAggregatesFilter<"Blog"> | string | null
   categoryId?: Prisma.StringWithAggregatesFilter<"Blog"> | string
+  tags?: Prisma.StringNullableListFilter<"Blog">
   published?: Prisma.BoolWithAggregatesFilter<"Blog"> | boolean
+  featured?: Prisma.BoolWithAggregatesFilter<"Blog"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Blog"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Blog"> | Date | string
 }
 
 export type BlogCreateInput = {
   id?: string
-  thumbnail?: string | null
   title: string
+  slug: string
+  subtitle?: string | null
   content: string
+  excerpt?: string | null
+  thumbnail?: string | null
+  tags?: Prisma.BlogCreatetagsInput | string[]
   published?: boolean
+  featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  category: Prisma.BlogCategoryCreateNestedOneWithoutBlogInput
+  images?: Prisma.BlogImageCreateNestedManyWithoutBlogInput
+  category: Prisma.BlogCategoryCreateNestedOneWithoutBlogsInput
 }
 
 export type BlogUncheckedCreateInput = {
   id?: string
-  thumbnail?: string | null
   title: string
+  slug: string
+  subtitle?: string | null
   content: string
+  excerpt?: string | null
+  thumbnail?: string | null
   categoryId: string
+  tags?: Prisma.BlogCreatetagsInput | string[]
   published?: boolean
+  featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.BlogImageUncheckedCreateNestedManyWithoutBlogInput
 }
 
 export type BlogUpdateInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  category?: Prisma.BlogCategoryUpdateOneRequiredWithoutBlogNestedInput
+  images?: Prisma.BlogImageUpdateManyWithoutBlogNestedInput
+  category?: Prisma.BlogCategoryUpdateOneRequiredWithoutBlogsNestedInput
 }
 
 export type BlogUncheckedUpdateInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.BlogImageUncheckedUpdateManyWithoutBlogNestedInput
 }
 
 export type BlogCreateManyInput = {
   id?: string
-  thumbnail?: string | null
   title: string
+  slug: string
+  subtitle?: string | null
   content: string
+  excerpt?: string | null
+  thumbnail?: string | null
   categoryId: string
+  tags?: Prisma.BlogCreatetagsInput | string[]
   published?: boolean
+  featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BlogUpdateManyMutationInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlogUncheckedUpdateManyInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlogCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  excerpt?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type BlogMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  excerpt?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type BlogMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  excerpt?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BlogScalarRelationFilter = {
+  is?: Prisma.BlogWhereInput
+  isNot?: Prisma.BlogWhereInput
 }
 
 export type BlogListRelationFilter = {
@@ -377,6 +493,29 @@ export type BlogListRelationFilter = {
 
 export type BlogOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BlogCreatetagsInput = {
+  set: string[]
+}
+
+export type BlogUpdatetagsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type BlogCreateNestedOneWithoutImagesInput = {
+  create?: Prisma.XOR<Prisma.BlogCreateWithoutImagesInput, Prisma.BlogUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.BlogCreateOrConnectWithoutImagesInput
+  connect?: Prisma.BlogWhereUniqueInput
+}
+
+export type BlogUpdateOneRequiredWithoutImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.BlogCreateWithoutImagesInput, Prisma.BlogUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.BlogCreateOrConnectWithoutImagesInput
+  upsert?: Prisma.BlogUpsertWithoutImagesInput
+  connect?: Prisma.BlogWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BlogUpdateToOneWithWhereWithoutImagesInput, Prisma.BlogUpdateWithoutImagesInput>, Prisma.BlogUncheckedUpdateWithoutImagesInput>
 }
 
 export type BlogCreateNestedManyWithoutCategoryInput = {
@@ -421,24 +560,114 @@ export type BlogUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.BlogScalarWhereInput | Prisma.BlogScalarWhereInput[]
 }
 
-export type BlogCreateWithoutCategoryInput = {
+export type BlogCreateWithoutImagesInput = {
   id?: string
-  thumbnail?: string | null
   title: string
+  slug: string
+  subtitle?: string | null
   content: string
+  excerpt?: string | null
+  thumbnail?: string | null
+  tags?: Prisma.BlogCreatetagsInput | string[]
   published?: boolean
+  featured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.BlogCategoryCreateNestedOneWithoutBlogsInput
+}
+
+export type BlogUncheckedCreateWithoutImagesInput = {
+  id?: string
+  title: string
+  slug: string
+  subtitle?: string | null
+  content: string
+  excerpt?: string | null
+  thumbnail?: string | null
+  categoryId: string
+  tags?: Prisma.BlogCreatetagsInput | string[]
+  published?: boolean
+  featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type BlogUncheckedCreateWithoutCategoryInput = {
+export type BlogCreateOrConnectWithoutImagesInput = {
+  where: Prisma.BlogWhereUniqueInput
+  create: Prisma.XOR<Prisma.BlogCreateWithoutImagesInput, Prisma.BlogUncheckedCreateWithoutImagesInput>
+}
+
+export type BlogUpsertWithoutImagesInput = {
+  update: Prisma.XOR<Prisma.BlogUpdateWithoutImagesInput, Prisma.BlogUncheckedUpdateWithoutImagesInput>
+  create: Prisma.XOR<Prisma.BlogCreateWithoutImagesInput, Prisma.BlogUncheckedCreateWithoutImagesInput>
+  where?: Prisma.BlogWhereInput
+}
+
+export type BlogUpdateToOneWithWhereWithoutImagesInput = {
+  where?: Prisma.BlogWhereInput
+  data: Prisma.XOR<Prisma.BlogUpdateWithoutImagesInput, Prisma.BlogUncheckedUpdateWithoutImagesInput>
+}
+
+export type BlogUpdateWithoutImagesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.BlogUpdatetagsInput | string[]
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.BlogCategoryUpdateOneRequiredWithoutBlogsNestedInput
+}
+
+export type BlogUncheckedUpdateWithoutImagesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.BlogUpdatetagsInput | string[]
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BlogCreateWithoutCategoryInput = {
   id?: string
-  thumbnail?: string | null
   title: string
+  slug: string
+  subtitle?: string | null
   content: string
+  excerpt?: string | null
+  thumbnail?: string | null
+  tags?: Prisma.BlogCreatetagsInput | string[]
   published?: boolean
+  featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.BlogImageCreateNestedManyWithoutBlogInput
+}
+
+export type BlogUncheckedCreateWithoutCategoryInput = {
+  id?: string
+  title: string
+  slug: string
+  subtitle?: string | null
+  content: string
+  excerpt?: string | null
+  thumbnail?: string | null
+  tags?: Prisma.BlogCreatetagsInput | string[]
+  published?: boolean
+  featured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  images?: Prisma.BlogImageUncheckedCreateNestedManyWithoutBlogInput
 }
 
 export type BlogCreateOrConnectWithoutCategoryInput = {
@@ -471,96 +700,172 @@ export type BlogScalarWhereInput = {
   OR?: Prisma.BlogScalarWhereInput[]
   NOT?: Prisma.BlogScalarWhereInput | Prisma.BlogScalarWhereInput[]
   id?: Prisma.StringFilter<"Blog"> | string
-  thumbnail?: Prisma.StringNullableFilter<"Blog"> | string | null
   title?: Prisma.StringFilter<"Blog"> | string
+  slug?: Prisma.StringFilter<"Blog"> | string
+  subtitle?: Prisma.StringNullableFilter<"Blog"> | string | null
   content?: Prisma.StringFilter<"Blog"> | string
+  excerpt?: Prisma.StringNullableFilter<"Blog"> | string | null
+  thumbnail?: Prisma.StringNullableFilter<"Blog"> | string | null
   categoryId?: Prisma.StringFilter<"Blog"> | string
+  tags?: Prisma.StringNullableListFilter<"Blog">
   published?: Prisma.BoolFilter<"Blog"> | boolean
+  featured?: Prisma.BoolFilter<"Blog"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Blog"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Blog"> | Date | string
 }
 
 export type BlogCreateManyCategoryInput = {
   id?: string
-  thumbnail?: string | null
   title: string
+  slug: string
+  subtitle?: string | null
   content: string
+  excerpt?: string | null
+  thumbnail?: string | null
+  tags?: Prisma.BlogCreatetagsInput | string[]
   published?: boolean
+  featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BlogUpdateWithoutCategoryInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.BlogImageUpdateManyWithoutBlogNestedInput
 }
 
 export type BlogUncheckedUpdateWithoutCategoryInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.BlogImageUncheckedUpdateManyWithoutBlogNestedInput
 }
 
 export type BlogUncheckedUpdateManyWithoutCategoryInput = {
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.BlogUpdatetagsInput | string[]
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type BlogCountOutputType
+ */
+
+export type BlogCountOutputType = {
+  images: number
+}
+
+export type BlogCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  images?: boolean | BlogCountOutputTypeCountImagesArgs
+}
+
+/**
+ * BlogCountOutputType without action
+ */
+export type BlogCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BlogCountOutputType
+   */
+  select?: Prisma.BlogCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BlogCountOutputType without action
+ */
+export type BlogCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BlogImageWhereInput
+}
 
 
 export type BlogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  thumbnail?: boolean
   title?: boolean
+  slug?: boolean
+  subtitle?: boolean
   content?: boolean
+  excerpt?: boolean
+  thumbnail?: boolean
   categoryId?: boolean
+  tags?: boolean
   published?: boolean
+  featured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  images?: boolean | Prisma.Blog$imagesArgs<ExtArgs>
   category?: boolean | Prisma.BlogCategoryDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.BlogCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["blog"]>
 
 
 
 export type BlogSelectScalar = {
   id?: boolean
-  thumbnail?: boolean
   title?: boolean
+  slug?: boolean
+  subtitle?: boolean
   content?: boolean
+  excerpt?: boolean
+  thumbnail?: boolean
   categoryId?: boolean
+  tags?: boolean
   published?: boolean
+  featured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BlogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "thumbnail" | "title" | "content" | "categoryId" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["blog"]>
+export type BlogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "subtitle" | "content" | "excerpt" | "thumbnail" | "categoryId" | "tags" | "published" | "featured" | "createdAt" | "updatedAt", ExtArgs["result"]["blog"]>
 export type BlogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  images?: boolean | Prisma.Blog$imagesArgs<ExtArgs>
   category?: boolean | Prisma.BlogCategoryDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.BlogCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $BlogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Blog"
   objects: {
+    images: Prisma.$BlogImagePayload<ExtArgs>[]
     category: Prisma.$BlogCategoryPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    thumbnail: string | null
     title: string
+    slug: string
+    subtitle: string | null
     content: string
+    excerpt: string | null
+    thumbnail: string | null
     categoryId: string
+    tags: string[]
     published: boolean
+    featured: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["blog"]>
@@ -926,6 +1231,7 @@ readonly fields: BlogFieldRefs;
  */
 export interface Prisma__BlogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  images<T extends Prisma.Blog$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Blog$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlogImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.BlogCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BlogCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__BlogCategoryClient<runtime.Types.Result.GetResult<Prisma.$BlogCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -957,11 +1263,16 @@ export interface Prisma__BlogClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface BlogFieldRefs {
   readonly id: Prisma.FieldRef<"Blog", 'String'>
-  readonly thumbnail: Prisma.FieldRef<"Blog", 'String'>
   readonly title: Prisma.FieldRef<"Blog", 'String'>
+  readonly slug: Prisma.FieldRef<"Blog", 'String'>
+  readonly subtitle: Prisma.FieldRef<"Blog", 'String'>
   readonly content: Prisma.FieldRef<"Blog", 'String'>
+  readonly excerpt: Prisma.FieldRef<"Blog", 'String'>
+  readonly thumbnail: Prisma.FieldRef<"Blog", 'String'>
   readonly categoryId: Prisma.FieldRef<"Blog", 'String'>
+  readonly tags: Prisma.FieldRef<"Blog", 'String[]'>
   readonly published: Prisma.FieldRef<"Blog", 'Boolean'>
+  readonly featured: Prisma.FieldRef<"Blog", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Blog", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Blog", 'DateTime'>
 }
@@ -1331,6 +1642,30 @@ export type BlogAggregateRawArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Additional options to pass to the `aggregate` command ${@link https://docs.mongodb.com/manual/reference/command/aggregate/#command-fields MongoDB Docs}.
    */
   options?: runtime.InputJsonValue
+}
+
+/**
+ * Blog.images
+ */
+export type Blog$imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BlogImage
+   */
+  select?: Prisma.BlogImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BlogImage
+   */
+  omit?: Prisma.BlogImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BlogImageInclude<ExtArgs> | null
+  where?: Prisma.BlogImageWhereInput
+  orderBy?: Prisma.BlogImageOrderByWithRelationInput | Prisma.BlogImageOrderByWithRelationInput[]
+  cursor?: Prisma.BlogImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BlogImageScalarFieldEnum | Prisma.BlogImageScalarFieldEnum[]
 }
 
 /**

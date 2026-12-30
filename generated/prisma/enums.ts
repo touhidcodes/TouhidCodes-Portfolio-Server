@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const Role = {
+  ADMIN: 'ADMIN',
+  USER: 'USER'
+} as const
+
+export type Role = (typeof Role)[keyof typeof Role]
+
+
 export const ProjectStatus = {
   COMPLETED: 'COMPLETED',
   IN_PROGRESS: 'IN_PROGRESS',
@@ -21,67 +29,83 @@ export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
 
 
 export const SkillLevel = {
-  Junior: 'Junior',
-  Intermediate: 'Intermediate',
-  Expert: 'Expert'
+  BEGINNER: 'BEGINNER',
+  INTERMEDIATE: 'INTERMEDIATE',
+  ADVANCED: 'ADVANCED',
+  EXPERT: 'EXPERT',
+  MASTER: 'MASTER'
 } as const
 
 export type SkillLevel = (typeof SkillLevel)[keyof typeof SkillLevel]
 
 
-export const EntryType = {
-  EXPERIENCE: 'EXPERIENCE',
-  EDUCATION: 'EDUCATION',
-  CERTIFICATION: 'CERTIFICATION'
+export const LocationType = {
+  ON_SITE: 'ON_SITE',
+  REMOTE: 'REMOTE',
+  HYBRID: 'HYBRID'
 } as const
 
-export type EntryType = (typeof EntryType)[keyof typeof EntryType]
+export type LocationType = (typeof LocationType)[keyof typeof LocationType]
 
 
-export const EmploymentType = {
+export const WorkMode = {
   FULL_TIME: 'FULL_TIME',
   PART_TIME: 'PART_TIME',
-  INTERNSHIP: 'INTERNSHIP',
+  CONTRACT: 'CONTRACT',
   FREELANCE: 'FREELANCE',
-  CONTRACT: 'CONTRACT'
+  INTERNSHIP: 'INTERNSHIP'
 } as const
 
-export type EmploymentType = (typeof EmploymentType)[keyof typeof EmploymentType]
+export type WorkMode = (typeof WorkMode)[keyof typeof WorkMode]
 
 
-export const CompanyType = {
-  STARTUP: 'STARTUP',
-  AGENCY: 'AGENCY',
-  PRODUCT: 'PRODUCT',
-  RESEARCH: 'RESEARCH'
+export const AcademicType = {
+  RESEARCH_PAPER: 'RESEARCH_PAPER',
+  JOURNAL_ARTICLE: 'JOURNAL_ARTICLE',
+  CONFERENCE_PAPER: 'CONFERENCE_PAPER',
+  PATENT: 'PATENT',
+  PATENT_APPLICATION: 'PATENT_APPLICATION',
+  AWARD: 'AWARD',
+  HONOR: 'HONOR',
+  CERTIFICATION: 'CERTIFICATION',
+  EDUCATION: 'EDUCATION',
+  TRAINING: 'TRAINING',
+  WORKSHOP: 'WORKSHOP'
 } as const
 
-export type CompanyType = (typeof CompanyType)[keyof typeof CompanyType]
+export type AcademicType = (typeof AcademicType)[keyof typeof AcademicType]
+
+
+export const PatentStatus = {
+  DRAFT: 'DRAFT',
+  FILED: 'FILED',
+  PENDING: 'PENDING',
+  GRANTED: 'GRANTED',
+  ABANDONED: 'ABANDONED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type PatentStatus = (typeof PatentStatus)[keyof typeof PatentStatus]
+
+
+export const DocumentType = {
+  PDF: 'PDF',
+  DOC: 'DOC',
+  DOCX: 'DOCX',
+  PNG: 'PNG',
+  JPG: 'JPG',
+  JPEG: 'JPEG',
+  ZIP: 'ZIP'
+} as const
+
+export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]
 
 
 export const ResultType = {
   CGPA: 'CGPA',
   GPA: 'GPA',
-  PERCENTAGE: 'PERCENTAGE'
+  PERCENTAGE: 'PERCENTAGE',
+  GRADE: 'GRADE'
 } as const
 
 export type ResultType = (typeof ResultType)[keyof typeof ResultType]
-
-
-export const InstitutionType = {
-  SCHOOL: 'SCHOOL',
-  COLLEGE: 'COLLEGE',
-  UNIVERSITY: 'UNIVERSITY'
-} as const
-
-export type InstitutionType = (typeof InstitutionType)[keyof typeof InstitutionType]
-
-
-export const LearningType = {
-  COURSE: 'COURSE',
-  BOOTCAMP: 'BOOTCAMP',
-  WORKSHOP: 'WORKSHOP',
-  TRAINING: 'TRAINING'
-} as const
-
-export type LearningType = (typeof LearningType)[keyof typeof LearningType]

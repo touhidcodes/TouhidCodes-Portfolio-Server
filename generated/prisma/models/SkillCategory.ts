@@ -27,6 +27,8 @@ export type AggregateSkillCategory = {
 export type SkillCategoryMinAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
+  icon: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -34,6 +36,8 @@ export type SkillCategoryMinAggregateOutputType = {
 export type SkillCategoryMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
+  icon: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,6 +45,8 @@ export type SkillCategoryMaxAggregateOutputType = {
 export type SkillCategoryCountAggregateOutputType = {
   id: number
   name: number
+  slug: number
+  icon: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -50,6 +56,8 @@ export type SkillCategoryCountAggregateOutputType = {
 export type SkillCategoryMinAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -57,6 +65,8 @@ export type SkillCategoryMinAggregateInputType = {
 export type SkillCategoryMaxAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -64,6 +74,8 @@ export type SkillCategoryMaxAggregateInputType = {
 export type SkillCategoryCountAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -144,6 +156,8 @@ export type SkillCategoryGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type SkillCategoryGroupByOutputType = {
   id: string
   name: string
+  slug: string
+  icon: string | null
   createdAt: Date
   updatedAt: Date
   _count: SkillCategoryCountAggregateOutputType | null
@@ -172,6 +186,8 @@ export type SkillCategoryWhereInput = {
   NOT?: Prisma.SkillCategoryWhereInput | Prisma.SkillCategoryWhereInput[]
   id?: Prisma.StringFilter<"SkillCategory"> | string
   name?: Prisma.StringFilter<"SkillCategory"> | string
+  slug?: Prisma.StringFilter<"SkillCategory"> | string
+  icon?: Prisma.StringNullableFilter<"SkillCategory"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SkillCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SkillCategory"> | Date | string
   skills?: Prisma.SkillListRelationFilter
@@ -180,6 +196,8 @@ export type SkillCategoryWhereInput = {
 export type SkillCategoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   skills?: Prisma.SkillOrderByRelationAggregateInput
@@ -188,17 +206,21 @@ export type SkillCategoryOrderByWithRelationInput = {
 export type SkillCategoryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   name?: string
+  slug?: string
   AND?: Prisma.SkillCategoryWhereInput | Prisma.SkillCategoryWhereInput[]
   OR?: Prisma.SkillCategoryWhereInput[]
   NOT?: Prisma.SkillCategoryWhereInput | Prisma.SkillCategoryWhereInput[]
+  icon?: Prisma.StringNullableFilter<"SkillCategory"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SkillCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SkillCategory"> | Date | string
   skills?: Prisma.SkillListRelationFilter
-}, "id" | "name">
+}, "id" | "name" | "slug">
 
 export type SkillCategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SkillCategoryCountOrderByAggregateInput
@@ -212,6 +234,8 @@ export type SkillCategoryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SkillCategoryScalarWhereWithAggregatesInput | Prisma.SkillCategoryScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"SkillCategory"> | string
   name?: Prisma.StringWithAggregatesFilter<"SkillCategory"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"SkillCategory"> | string
+  icon?: Prisma.StringNullableWithAggregatesFilter<"SkillCategory"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SkillCategory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SkillCategory"> | Date | string
 }
@@ -219,48 +243,62 @@ export type SkillCategoryScalarWhereWithAggregatesInput = {
 export type SkillCategoryCreateInput = {
   id?: string
   name: string
+  slug: string
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  skills?: Prisma.SkillCreateNestedManyWithoutSkillCategoryInput
+  skills?: Prisma.SkillCreateNestedManyWithoutCategoryInput
 }
 
 export type SkillCategoryUncheckedCreateInput = {
   id?: string
   name: string
+  slug: string
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  skills?: Prisma.SkillUncheckedCreateNestedManyWithoutSkillCategoryInput
+  skills?: Prisma.SkillUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type SkillCategoryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  skills?: Prisma.SkillUpdateManyWithoutSkillCategoryNestedInput
+  skills?: Prisma.SkillUpdateManyWithoutCategoryNestedInput
 }
 
 export type SkillCategoryUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  skills?: Prisma.SkillUncheckedUpdateManyWithoutSkillCategoryNestedInput
+  skills?: Prisma.SkillUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type SkillCategoryCreateManyInput = {
   id?: string
   name: string
+  slug: string
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type SkillCategoryUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SkillCategoryUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -273,6 +311,8 @@ export type SkillCategoryScalarRelationFilter = {
 export type SkillCategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -280,6 +320,8 @@ export type SkillCategoryCountOrderByAggregateInput = {
 export type SkillCategoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -287,6 +329,8 @@ export type SkillCategoryMaxOrderByAggregateInput = {
 export type SkillCategoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -308,6 +352,8 @@ export type SkillCategoryUpdateOneRequiredWithoutSkillsNestedInput = {
 export type SkillCategoryCreateWithoutSkillsInput = {
   id?: string
   name: string
+  slug: string
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -315,6 +361,8 @@ export type SkillCategoryCreateWithoutSkillsInput = {
 export type SkillCategoryUncheckedCreateWithoutSkillsInput = {
   id?: string
   name: string
+  slug: string
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -337,12 +385,16 @@ export type SkillCategoryUpdateToOneWithWhereWithoutSkillsInput = {
 
 export type SkillCategoryUpdateWithoutSkillsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SkillCategoryUncheckedUpdateWithoutSkillsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -381,6 +433,8 @@ export type SkillCategoryCountOutputTypeCountSkillsArgs<ExtArgs extends runtime.
 export type SkillCategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   skills?: boolean | Prisma.SkillCategory$skillsArgs<ExtArgs>
@@ -392,11 +446,13 @@ export type SkillCategorySelect<ExtArgs extends runtime.Types.Extensions.Interna
 export type SkillCategorySelectScalar = {
   id?: boolean
   name?: boolean
+  slug?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SkillCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["skillCategory"]>
+export type SkillCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "icon" | "createdAt" | "updatedAt", ExtArgs["result"]["skillCategory"]>
 export type SkillCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   skills?: boolean | Prisma.SkillCategory$skillsArgs<ExtArgs>
   _count?: boolean | Prisma.SkillCategoryCountOutputTypeDefaultArgs<ExtArgs>
@@ -410,6 +466,8 @@ export type $SkillCategoryPayload<ExtArgs extends runtime.Types.Extensions.Inter
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    slug: string
+    icon: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["skillCategory"]>
@@ -807,6 +865,8 @@ export interface Prisma__SkillCategoryClient<T, Null = never, ExtArgs extends ru
 export interface SkillCategoryFieldRefs {
   readonly id: Prisma.FieldRef<"SkillCategory", 'String'>
   readonly name: Prisma.FieldRef<"SkillCategory", 'String'>
+  readonly slug: Prisma.FieldRef<"SkillCategory", 'String'>
+  readonly icon: Prisma.FieldRef<"SkillCategory", 'String'>
   readonly createdAt: Prisma.FieldRef<"SkillCategory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SkillCategory", 'DateTime'>
 }

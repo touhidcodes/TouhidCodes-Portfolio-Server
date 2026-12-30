@@ -27,6 +27,9 @@ export type AggregateProjectCategory = {
 export type ProjectCategoryMinAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
+  description: string | null
+  icon: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -34,6 +37,9 @@ export type ProjectCategoryMinAggregateOutputType = {
 export type ProjectCategoryMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  slug: string | null
+  description: string | null
+  icon: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,6 +47,9 @@ export type ProjectCategoryMaxAggregateOutputType = {
 export type ProjectCategoryCountAggregateOutputType = {
   id: number
   name: number
+  slug: number
+  description: number
+  icon: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -50,6 +59,9 @@ export type ProjectCategoryCountAggregateOutputType = {
 export type ProjectCategoryMinAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  description?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -57,6 +69,9 @@ export type ProjectCategoryMinAggregateInputType = {
 export type ProjectCategoryMaxAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  description?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -64,6 +79,9 @@ export type ProjectCategoryMaxAggregateInputType = {
 export type ProjectCategoryCountAggregateInputType = {
   id?: true
   name?: true
+  slug?: true
+  description?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -144,6 +162,9 @@ export type ProjectCategoryGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type ProjectCategoryGroupByOutputType = {
   id: string
   name: string
+  slug: string
+  description: string | null
+  icon: string | null
   createdAt: Date
   updatedAt: Date
   _count: ProjectCategoryCountAggregateOutputType | null
@@ -172,33 +193,45 @@ export type ProjectCategoryWhereInput = {
   NOT?: Prisma.ProjectCategoryWhereInput | Prisma.ProjectCategoryWhereInput[]
   id?: Prisma.StringFilter<"ProjectCategory"> | string
   name?: Prisma.StringFilter<"ProjectCategory"> | string
+  slug?: Prisma.StringFilter<"ProjectCategory"> | string
+  description?: Prisma.StringNullableFilter<"ProjectCategory"> | string | null
+  icon?: Prisma.StringNullableFilter<"ProjectCategory"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ProjectCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectCategory"> | Date | string
-  project?: Prisma.ProjectListRelationFilter
+  projects?: Prisma.ProjectListRelationFilter
 }
 
 export type ProjectCategoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  project?: Prisma.ProjectOrderByRelationAggregateInput
+  projects?: Prisma.ProjectOrderByRelationAggregateInput
 }
 
 export type ProjectCategoryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   name?: string
+  slug?: string
   AND?: Prisma.ProjectCategoryWhereInput | Prisma.ProjectCategoryWhereInput[]
   OR?: Prisma.ProjectCategoryWhereInput[]
   NOT?: Prisma.ProjectCategoryWhereInput | Prisma.ProjectCategoryWhereInput[]
+  description?: Prisma.StringNullableFilter<"ProjectCategory"> | string | null
+  icon?: Prisma.StringNullableFilter<"ProjectCategory"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ProjectCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectCategory"> | Date | string
-  project?: Prisma.ProjectListRelationFilter
-}, "id" | "name">
+  projects?: Prisma.ProjectListRelationFilter
+}, "id" | "name" | "slug">
 
 export type ProjectCategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCategoryCountOrderByAggregateInput
@@ -212,6 +245,9 @@ export type ProjectCategoryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProjectCategoryScalarWhereWithAggregatesInput | Prisma.ProjectCategoryScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ProjectCategory"> | string
   name?: Prisma.StringWithAggregatesFilter<"ProjectCategory"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"ProjectCategory"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"ProjectCategory"> | string | null
+  icon?: Prisma.StringNullableWithAggregatesFilter<"ProjectCategory"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectCategory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectCategory"> | Date | string
 }
@@ -219,48 +255,69 @@ export type ProjectCategoryScalarWhereWithAggregatesInput = {
 export type ProjectCategoryCreateInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  project?: Prisma.ProjectCreateNestedManyWithoutCategoryInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutCategoryInput
 }
 
 export type ProjectCategoryUncheckedCreateInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  project?: Prisma.ProjectUncheckedCreateNestedManyWithoutCategoryInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type ProjectCategoryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.ProjectUpdateManyWithoutCategoryNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProjectCategoryUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.ProjectUncheckedUpdateManyWithoutCategoryNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProjectCategoryCreateManyInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectCategoryUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ProjectCategoryUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -273,6 +330,9 @@ export type ProjectCategoryScalarRelationFilter = {
 export type ProjectCategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -280,6 +340,9 @@ export type ProjectCategoryCountOrderByAggregateInput = {
 export type ProjectCategoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -287,62 +350,77 @@ export type ProjectCategoryMaxOrderByAggregateInput = {
 export type ProjectCategoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type ProjectCategoryCreateNestedOneWithoutProjectInput = {
-  create?: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectInput>
-  connectOrCreate?: Prisma.ProjectCategoryCreateOrConnectWithoutProjectInput
+export type ProjectCategoryCreateNestedOneWithoutProjectsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectsInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectsInput>
+  connectOrCreate?: Prisma.ProjectCategoryCreateOrConnectWithoutProjectsInput
   connect?: Prisma.ProjectCategoryWhereUniqueInput
 }
 
-export type ProjectCategoryUpdateOneRequiredWithoutProjectNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectInput>
-  connectOrCreate?: Prisma.ProjectCategoryCreateOrConnectWithoutProjectInput
-  upsert?: Prisma.ProjectCategoryUpsertWithoutProjectInput
+export type ProjectCategoryUpdateOneRequiredWithoutProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectsInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectsInput>
+  connectOrCreate?: Prisma.ProjectCategoryCreateOrConnectWithoutProjectsInput
+  upsert?: Prisma.ProjectCategoryUpsertWithoutProjectsInput
   connect?: Prisma.ProjectCategoryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectCategoryUpdateToOneWithWhereWithoutProjectInput, Prisma.ProjectCategoryUpdateWithoutProjectInput>, Prisma.ProjectCategoryUncheckedUpdateWithoutProjectInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectCategoryUpdateToOneWithWhereWithoutProjectsInput, Prisma.ProjectCategoryUpdateWithoutProjectsInput>, Prisma.ProjectCategoryUncheckedUpdateWithoutProjectsInput>
 }
 
-export type ProjectCategoryCreateWithoutProjectInput = {
+export type ProjectCategoryCreateWithoutProjectsInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ProjectCategoryUncheckedCreateWithoutProjectInput = {
+export type ProjectCategoryUncheckedCreateWithoutProjectsInput = {
   id?: string
   name: string
+  slug: string
+  description?: string | null
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ProjectCategoryCreateOrConnectWithoutProjectInput = {
+export type ProjectCategoryCreateOrConnectWithoutProjectsInput = {
   where: Prisma.ProjectCategoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectsInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectsInput>
 }
 
-export type ProjectCategoryUpsertWithoutProjectInput = {
-  update: Prisma.XOR<Prisma.ProjectCategoryUpdateWithoutProjectInput, Prisma.ProjectCategoryUncheckedUpdateWithoutProjectInput>
-  create: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectInput>
+export type ProjectCategoryUpsertWithoutProjectsInput = {
+  update: Prisma.XOR<Prisma.ProjectCategoryUpdateWithoutProjectsInput, Prisma.ProjectCategoryUncheckedUpdateWithoutProjectsInput>
+  create: Prisma.XOR<Prisma.ProjectCategoryCreateWithoutProjectsInput, Prisma.ProjectCategoryUncheckedCreateWithoutProjectsInput>
   where?: Prisma.ProjectCategoryWhereInput
 }
 
-export type ProjectCategoryUpdateToOneWithWhereWithoutProjectInput = {
+export type ProjectCategoryUpdateToOneWithWhereWithoutProjectsInput = {
   where?: Prisma.ProjectCategoryWhereInput
-  data: Prisma.XOR<Prisma.ProjectCategoryUpdateWithoutProjectInput, Prisma.ProjectCategoryUncheckedUpdateWithoutProjectInput>
+  data: Prisma.XOR<Prisma.ProjectCategoryUpdateWithoutProjectsInput, Prisma.ProjectCategoryUncheckedUpdateWithoutProjectsInput>
 }
 
-export type ProjectCategoryUpdateWithoutProjectInput = {
+export type ProjectCategoryUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ProjectCategoryUncheckedUpdateWithoutProjectInput = {
+export type ProjectCategoryUncheckedUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -353,11 +431,11 @@ export type ProjectCategoryUncheckedUpdateWithoutProjectInput = {
  */
 
 export type ProjectCategoryCountOutputType = {
-  project: number
+  projects: number
 }
 
 export type ProjectCategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | ProjectCategoryCountOutputTypeCountProjectArgs
+  projects?: boolean | ProjectCategoryCountOutputTypeCountProjectsArgs
 }
 
 /**
@@ -373,7 +451,7 @@ export type ProjectCategoryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Ty
 /**
  * ProjectCategoryCountOutputType without action
  */
-export type ProjectCategoryCountOutputTypeCountProjectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProjectCategoryCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProjectWhereInput
 }
 
@@ -381,9 +459,12 @@ export type ProjectCategoryCountOutputTypeCountProjectArgs<ExtArgs extends runti
 export type ProjectCategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  slug?: boolean
+  description?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  project?: boolean | Prisma.ProjectCategory$projectArgs<ExtArgs>
+  projects?: boolean | Prisma.ProjectCategory$projectsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectCategory"]>
 
@@ -392,24 +473,30 @@ export type ProjectCategorySelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type ProjectCategorySelectScalar = {
   id?: boolean
   name?: boolean
+  slug?: boolean
+  description?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["projectCategory"]>
+export type ProjectCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "icon" | "createdAt" | "updatedAt", ExtArgs["result"]["projectCategory"]>
 export type ProjectCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | Prisma.ProjectCategory$projectArgs<ExtArgs>
+  projects?: boolean | Prisma.ProjectCategory$projectsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $ProjectCategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ProjectCategory"
   objects: {
-    project: Prisma.$ProjectPayload<ExtArgs>[]
+    projects: Prisma.$ProjectPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    slug: string
+    description: string | null
+    icon: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["projectCategory"]>
@@ -775,7 +862,7 @@ readonly fields: ProjectCategoryFieldRefs;
  */
 export interface Prisma__ProjectCategoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  project<T extends Prisma.ProjectCategory$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectCategory$projectArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projects<T extends Prisma.ProjectCategory$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectCategory$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -807,6 +894,9 @@ export interface Prisma__ProjectCategoryClient<T, Null = never, ExtArgs extends 
 export interface ProjectCategoryFieldRefs {
   readonly id: Prisma.FieldRef<"ProjectCategory", 'String'>
   readonly name: Prisma.FieldRef<"ProjectCategory", 'String'>
+  readonly slug: Prisma.FieldRef<"ProjectCategory", 'String'>
+  readonly description: Prisma.FieldRef<"ProjectCategory", 'String'>
+  readonly icon: Prisma.FieldRef<"ProjectCategory", 'String'>
   readonly createdAt: Prisma.FieldRef<"ProjectCategory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ProjectCategory", 'DateTime'>
 }
@@ -1179,9 +1269,9 @@ export type ProjectCategoryAggregateRawArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * ProjectCategory.project
+ * ProjectCategory.projects
  */
-export type ProjectCategory$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProjectCategory$projectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Project
    */

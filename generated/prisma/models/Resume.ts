@@ -26,21 +26,30 @@ export type AggregateResume = {
 
 export type ResumeMinAggregateOutputType = {
   id: string | null
+  title: string | null
+  version: string | null
   url: string | null
+  isCurrent: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type ResumeMaxAggregateOutputType = {
   id: string | null
+  title: string | null
+  version: string | null
   url: string | null
+  isCurrent: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type ResumeCountAggregateOutputType = {
   id: number
+  title: number
+  version: number
   url: number
+  isCurrent: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -49,21 +58,30 @@ export type ResumeCountAggregateOutputType = {
 
 export type ResumeMinAggregateInputType = {
   id?: true
+  title?: true
+  version?: true
   url?: true
+  isCurrent?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type ResumeMaxAggregateInputType = {
   id?: true
+  title?: true
+  version?: true
   url?: true
+  isCurrent?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type ResumeCountAggregateInputType = {
   id?: true
+  title?: true
+  version?: true
   url?: true
+  isCurrent?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -143,7 +161,10 @@ export type ResumeGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ResumeGroupByOutputType = {
   id: string
+  title: string
+  version: string
   url: string
+  isCurrent: boolean
   createdAt: Date
   updatedAt: Date
   _count: ResumeCountAggregateOutputType | null
@@ -171,14 +192,20 @@ export type ResumeWhereInput = {
   OR?: Prisma.ResumeWhereInput[]
   NOT?: Prisma.ResumeWhereInput | Prisma.ResumeWhereInput[]
   id?: Prisma.StringFilter<"Resume"> | string
+  title?: Prisma.StringFilter<"Resume"> | string
+  version?: Prisma.StringFilter<"Resume"> | string
   url?: Prisma.StringFilter<"Resume"> | string
+  isCurrent?: Prisma.BoolFilter<"Resume"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
 }
 
 export type ResumeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -189,13 +216,19 @@ export type ResumeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ResumeWhereInput | Prisma.ResumeWhereInput[]
   OR?: Prisma.ResumeWhereInput[]
   NOT?: Prisma.ResumeWhereInput | Prisma.ResumeWhereInput[]
+  title?: Prisma.StringFilter<"Resume"> | string
+  version?: Prisma.StringFilter<"Resume"> | string
+  isCurrent?: Prisma.BoolFilter<"Resume"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
 }, "id" | "url">
 
 export type ResumeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ResumeCountOrderByAggregateInput
@@ -208,73 +241,106 @@ export type ResumeScalarWhereWithAggregatesInput = {
   OR?: Prisma.ResumeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ResumeScalarWhereWithAggregatesInput | Prisma.ResumeScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Resume"> | string
+  title?: Prisma.StringWithAggregatesFilter<"Resume"> | string
+  version?: Prisma.StringWithAggregatesFilter<"Resume"> | string
   url?: Prisma.StringWithAggregatesFilter<"Resume"> | string
+  isCurrent?: Prisma.BoolWithAggregatesFilter<"Resume"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Resume"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Resume"> | Date | string
 }
 
 export type ResumeCreateInput = {
   id?: string
+  title?: string
+  version?: string
   url: string
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ResumeUncheckedCreateInput = {
   id?: string
+  title?: string
+  version?: string
   url: string
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ResumeUpdateInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ResumeUncheckedUpdateInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ResumeCreateManyInput = {
   id?: string
+  title?: string
+  version?: string
   url: string
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ResumeUpdateManyMutationInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ResumeUncheckedUpdateManyInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ResumeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ResumeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ResumeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -283,7 +349,10 @@ export type ResumeMinOrderByAggregateInput = {
 
 export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  title?: boolean
+  version?: boolean
   url?: boolean
+  isCurrent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["resume"]>
@@ -292,19 +361,25 @@ export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 
 export type ResumeSelectScalar = {
   id?: boolean
+  title?: boolean
+  version?: boolean
   url?: boolean
+  isCurrent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ResumeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "url" | "createdAt" | "updatedAt", ExtArgs["result"]["resume"]>
+export type ResumeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "version" | "url" | "isCurrent" | "createdAt" | "updatedAt", ExtArgs["result"]["resume"]>
 
 export type $ResumePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Resume"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    title: string
+    version: string
     url: string
+    isCurrent: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["resume"]>
@@ -700,7 +775,10 @@ export interface Prisma__ResumeClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface ResumeFieldRefs {
   readonly id: Prisma.FieldRef<"Resume", 'String'>
+  readonly title: Prisma.FieldRef<"Resume", 'String'>
+  readonly version: Prisma.FieldRef<"Resume", 'String'>
   readonly url: Prisma.FieldRef<"Resume", 'String'>
+  readonly isCurrent: Prisma.FieldRef<"Resume", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Resume", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Resume", 'DateTime'>
 }

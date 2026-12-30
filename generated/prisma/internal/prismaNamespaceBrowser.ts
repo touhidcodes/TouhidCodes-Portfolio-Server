@@ -51,13 +51,21 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 export const ModelName = {
   Auth: 'Auth',
   Project: 'Project',
+  ProjectImage: 'ProjectImage',
   ProjectCategory: 'ProjectCategory',
   Skill: 'Skill',
   SkillCategory: 'SkillCategory',
-  Timeline: 'Timeline',
+  Experience: 'Experience',
+  ExperienceBulletPoint: 'ExperienceBulletPoint',
+  Academic: 'Academic',
+  AcademicImage: 'AcademicImage',
+  AcademicDocument: 'AcademicDocument',
+  AcademicCategory: 'AcademicCategory',
   Blog: 'Blog',
+  BlogImage: 'BlogImage',
   BlogCategory: 'BlogCategory',
-  Resume: 'Resume'
+  Resume: 'Resume',
+  PortfolioSettings: 'PortfolioSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -71,6 +79,7 @@ export const AuthScalarFieldEnum = {
   username: 'username',
   email: 'email',
   password: 'password',
+  role: 'role',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -82,17 +91,19 @@ export const ProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
   slug: 'slug',
-  summary: 'summary',
-  description: 'description',
-  techStack: 'techStack',
+  subtitle: 'subtitle',
+  shortDescription: 'shortDescription',
+  fullDescription: 'fullDescription',
   tags: 'tags',
-  keyFeatures: 'keyFeatures',
+  techStack: 'techStack',
+  features: 'features',
   challenges: 'challenges',
+  thumbnail: 'thumbnail',
   repoFrontendUrl: 'repoFrontendUrl',
   repoBackendUrl: 'repoBackendUrl',
   liveUrl: 'liveUrl',
-  thumbnail: 'thumbnail',
-  gallery: 'gallery',
+  paperUrl: 'paperUrl',
+  videoUrl: 'videoUrl',
   status: 'status',
   isFeatured: 'isFeatured',
   isPublished: 'isPublished',
@@ -106,9 +117,25 @@ export const ProjectScalarFieldEnum = {
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
 
 
+export const ProjectImageScalarFieldEnum = {
+  id: 'id',
+  url: 'url',
+  alt: 'alt',
+  isPrimary: 'isPrimary',
+  sortOrder: 'sortOrder',
+  projectId: 'projectId',
+  createdAt: 'createdAt'
+} as const
+
+export type ProjectImageScalarFieldEnum = (typeof ProjectImageScalarFieldEnum)[keyof typeof ProjectImageScalarFieldEnum]
+
+
 export const ProjectCategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
+  description: 'description',
+  icon: 'icon',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -119,9 +146,13 @@ export type ProjectCategoryScalarFieldEnum = (typeof ProjectCategoryScalarFieldE
 export const SkillScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
   icon: 'icon',
+  description: 'description',
   level: 'level',
-  skillCategoryId: 'skillCategoryId',
+  yearsOfExp: 'yearsOfExp',
+  categoryId: 'categoryId',
+  isVerified: 'isVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -132,6 +163,8 @@ export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof Sk
 export const SkillCategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
+  icon: 'icon',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -139,48 +172,141 @@ export const SkillCategoryScalarFieldEnum = {
 export type SkillCategoryScalarFieldEnum = (typeof SkillCategoryScalarFieldEnum)[keyof typeof SkillCategoryScalarFieldEnum]
 
 
-export const TimelineScalarFieldEnum = {
+export const ExperienceScalarFieldEnum = {
   id: 'id',
-  type: 'type',
-  title: 'title',
-  organization: 'organization',
+  company: 'company',
+  companySlug: 'companySlug',
+  position: 'position',
+  positionSlug: 'positionSlug',
+  location: 'location',
+  locationType: 'locationType',
+  workMode: 'workMode',
   startDate: 'startDate',
   endDate: 'endDate',
   isCurrent: 'isCurrent',
-  location: 'location',
   description: 'description',
   skills: 'skills',
-  tags: 'tags',
-  employmentType: 'employmentType',
-  companyType: 'companyType',
-  responsibilities: 'responsibilities',
   achievements: 'achievements',
-  degree: 'degree',
-  fieldOfStudy: 'fieldOfStudy',
-  grade: 'grade',
-  resultType: 'resultType',
-  activities: 'activities',
-  institutionType: 'institutionType',
-  issuer: 'issuer',
-  credentialId: 'credentialId',
-  credentialUrl: 'credentialUrl',
-  issueDate: 'issueDate',
-  expiryDate: 'expiryDate',
-  learningType: 'learningType',
+  responsibilities: 'responsibilities',
+  tags: 'tags',
+  website: 'website',
+  industry: 'industry',
+  companySize: 'companySize',
+  logo: 'logo',
+  isVerified: 'isVerified',
+  isPublished: 'isPublished',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type TimelineScalarFieldEnum = (typeof TimelineScalarFieldEnum)[keyof typeof TimelineScalarFieldEnum]
+export type ExperienceScalarFieldEnum = (typeof ExperienceScalarFieldEnum)[keyof typeof ExperienceScalarFieldEnum]
+
+
+export const ExperienceBulletPointScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  sortOrder: 'sortOrder',
+  experienceId: 'experienceId',
+  createdAt: 'createdAt'
+} as const
+
+export type ExperienceBulletPointScalarFieldEnum = (typeof ExperienceBulletPointScalarFieldEnum)[keyof typeof ExperienceBulletPointScalarFieldEnum]
+
+
+export const AcademicScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  content: 'content',
+  authors: 'authors',
+  date: 'date',
+  isPublished: 'isPublished',
+  isFeatured: 'isFeatured',
+  organization: 'organization',
+  location: 'location',
+  website: 'website',
+  thumbnail: 'thumbnail',
+  applicationNumber: 'applicationNumber',
+  patentNumber: 'patentNumber',
+  filingDate: 'filingDate',
+  publicationDate: 'publicationDate',
+  patentStatus: 'patentStatus',
+  assignee: 'assignee',
+  journal: 'journal',
+  conference: 'conference',
+  volume: 'volume',
+  issue: 'issue',
+  pages: 'pages',
+  doi: 'doi',
+  citationCount: 'citationCount',
+  abstract: 'abstract',
+  credentialId: 'credentialId',
+  credentialUrl: 'credentialUrl',
+  issuer: 'issuer',
+  expiryDate: 'expiryDate',
+  grade: 'grade',
+  resultType: 'resultType',
+  fieldOfStudy: 'fieldOfStudy',
+  categoryId: 'categoryId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicScalarFieldEnum = (typeof AcademicScalarFieldEnum)[keyof typeof AcademicScalarFieldEnum]
+
+
+export const AcademicImageScalarFieldEnum = {
+  id: 'id',
+  url: 'url',
+  alt: 'alt',
+  isPrimary: 'isPrimary',
+  sortOrder: 'sortOrder',
+  academicId: 'academicId',
+  createdAt: 'createdAt'
+} as const
+
+export type AcademicImageScalarFieldEnum = (typeof AcademicImageScalarFieldEnum)[keyof typeof AcademicImageScalarFieldEnum]
+
+
+export const AcademicDocumentScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  url: 'url',
+  type: 'type',
+  academicId: 'academicId',
+  createdAt: 'createdAt'
+} as const
+
+export type AcademicDocumentScalarFieldEnum = (typeof AcademicDocumentScalarFieldEnum)[keyof typeof AcademicDocumentScalarFieldEnum]
+
+
+export const AcademicCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  icon: 'icon',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicCategoryScalarFieldEnum = (typeof AcademicCategoryScalarFieldEnum)[keyof typeof AcademicCategoryScalarFieldEnum]
 
 
 export const BlogScalarFieldEnum = {
   id: 'id',
-  thumbnail: 'thumbnail',
   title: 'title',
+  slug: 'slug',
+  subtitle: 'subtitle',
   content: 'content',
+  excerpt: 'excerpt',
+  thumbnail: 'thumbnail',
   categoryId: 'categoryId',
+  tags: 'tags',
   published: 'published',
+  featured: 'featured',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -188,9 +314,24 @@ export const BlogScalarFieldEnum = {
 export type BlogScalarFieldEnum = (typeof BlogScalarFieldEnum)[keyof typeof BlogScalarFieldEnum]
 
 
+export const BlogImageScalarFieldEnum = {
+  id: 'id',
+  url: 'url',
+  alt: 'alt',
+  isPrimary: 'isPrimary',
+  sortOrder: 'sortOrder',
+  blogId: 'blogId',
+  createdAt: 'createdAt'
+} as const
+
+export type BlogImageScalarFieldEnum = (typeof BlogImageScalarFieldEnum)[keyof typeof BlogImageScalarFieldEnum]
+
+
 export const BlogCategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
+  description: 'description',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -200,12 +341,25 @@ export type BlogCategoryScalarFieldEnum = (typeof BlogCategoryScalarFieldEnum)[k
 
 export const ResumeScalarFieldEnum = {
   id: 'id',
+  title: 'title',
+  version: 'version',
   url: 'url',
+  isCurrent: 'isCurrent',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ResumeScalarFieldEnum = (typeof ResumeScalarFieldEnum)[keyof typeof ResumeScalarFieldEnum]
+
+
+export const PortfolioSettingsScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PortfolioSettingsScalarFieldEnum = (typeof PortfolioSettingsScalarFieldEnum)[keyof typeof PortfolioSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

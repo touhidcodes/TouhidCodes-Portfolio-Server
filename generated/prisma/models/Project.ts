@@ -28,12 +28,15 @@ export type ProjectMinAggregateOutputType = {
   id: string | null
   title: string | null
   slug: string | null
-  summary: string | null
-  description: string | null
+  subtitle: string | null
+  shortDescription: string | null
+  fullDescription: string | null
+  thumbnail: string | null
   repoFrontendUrl: string | null
   repoBackendUrl: string | null
   liveUrl: string | null
-  thumbnail: string | null
+  paperUrl: string | null
+  videoUrl: string | null
   status: $Enums.ProjectStatus | null
   isFeatured: boolean | null
   isPublished: boolean | null
@@ -48,12 +51,15 @@ export type ProjectMaxAggregateOutputType = {
   id: string | null
   title: string | null
   slug: string | null
-  summary: string | null
-  description: string | null
+  subtitle: string | null
+  shortDescription: string | null
+  fullDescription: string | null
+  thumbnail: string | null
   repoFrontendUrl: string | null
   repoBackendUrl: string | null
   liveUrl: string | null
-  thumbnail: string | null
+  paperUrl: string | null
+  videoUrl: string | null
   status: $Enums.ProjectStatus | null
   isFeatured: boolean | null
   isPublished: boolean | null
@@ -68,17 +74,19 @@ export type ProjectCountAggregateOutputType = {
   id: number
   title: number
   slug: number
-  summary: number
-  description: number
-  techStack: number
+  subtitle: number
+  shortDescription: number
+  fullDescription: number
   tags: number
-  keyFeatures: number
+  techStack: number
+  features: number
   challenges: number
+  thumbnail: number
   repoFrontendUrl: number
   repoBackendUrl: number
   liveUrl: number
-  thumbnail: number
-  gallery: number
+  paperUrl: number
+  videoUrl: number
   status: number
   isFeatured: number
   isPublished: number
@@ -95,12 +103,15 @@ export type ProjectMinAggregateInputType = {
   id?: true
   title?: true
   slug?: true
-  summary?: true
-  description?: true
+  subtitle?: true
+  shortDescription?: true
+  fullDescription?: true
+  thumbnail?: true
   repoFrontendUrl?: true
   repoBackendUrl?: true
   liveUrl?: true
-  thumbnail?: true
+  paperUrl?: true
+  videoUrl?: true
   status?: true
   isFeatured?: true
   isPublished?: true
@@ -115,12 +126,15 @@ export type ProjectMaxAggregateInputType = {
   id?: true
   title?: true
   slug?: true
-  summary?: true
-  description?: true
+  subtitle?: true
+  shortDescription?: true
+  fullDescription?: true
+  thumbnail?: true
   repoFrontendUrl?: true
   repoBackendUrl?: true
   liveUrl?: true
-  thumbnail?: true
+  paperUrl?: true
+  videoUrl?: true
   status?: true
   isFeatured?: true
   isPublished?: true
@@ -135,17 +149,19 @@ export type ProjectCountAggregateInputType = {
   id?: true
   title?: true
   slug?: true
-  summary?: true
-  description?: true
-  techStack?: true
+  subtitle?: true
+  shortDescription?: true
+  fullDescription?: true
   tags?: true
-  keyFeatures?: true
+  techStack?: true
+  features?: true
   challenges?: true
+  thumbnail?: true
   repoFrontendUrl?: true
   repoBackendUrl?: true
   liveUrl?: true
-  thumbnail?: true
-  gallery?: true
+  paperUrl?: true
+  videoUrl?: true
   status?: true
   isFeatured?: true
   isPublished?: true
@@ -233,17 +249,19 @@ export type ProjectGroupByOutputType = {
   id: string
   title: string
   slug: string | null
-  summary: string | null
-  description: string
-  techStack: string[]
+  subtitle: string | null
+  shortDescription: string
+  fullDescription: string | null
   tags: string[]
-  keyFeatures: string[]
+  techStack: string[]
+  features: string[]
   challenges: string[]
+  thumbnail: string | null
   repoFrontendUrl: string | null
   repoBackendUrl: string | null
   liveUrl: string | null
-  thumbnail: string | null
-  gallery: string[]
+  paperUrl: string | null
+  videoUrl: string | null
   status: $Enums.ProjectStatus
   isFeatured: boolean
   isPublished: boolean
@@ -279,17 +297,19 @@ export type ProjectWhereInput = {
   id?: Prisma.StringFilter<"Project"> | string
   title?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringNullableFilter<"Project"> | string | null
-  summary?: Prisma.StringNullableFilter<"Project"> | string | null
-  description?: Prisma.StringFilter<"Project"> | string
-  techStack?: Prisma.StringNullableListFilter<"Project">
+  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
+  shortDescription?: Prisma.StringFilter<"Project"> | string
+  fullDescription?: Prisma.StringNullableFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
-  keyFeatures?: Prisma.StringNullableListFilter<"Project">
+  techStack?: Prisma.StringNullableListFilter<"Project">
+  features?: Prisma.StringNullableListFilter<"Project">
   challenges?: Prisma.StringNullableListFilter<"Project">
+  thumbnail?: Prisma.StringNullableFilter<"Project"> | string | null
   repoFrontendUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   repoBackendUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
-  thumbnail?: Prisma.StringNullableFilter<"Project"> | string | null
-  gallery?: Prisma.StringNullableListFilter<"Project">
+  paperUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  videoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
@@ -298,6 +318,7 @@ export type ProjectWhereInput = {
   categoryId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  images?: Prisma.ProjectImageListRelationFilter
   category?: Prisma.XOR<Prisma.ProjectCategoryScalarRelationFilter, Prisma.ProjectCategoryWhereInput>
 }
 
@@ -305,17 +326,19 @@ export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  summary?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  techStack?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  shortDescription?: Prisma.SortOrder
+  fullDescription?: Prisma.SortOrder
   tags?: Prisma.SortOrder
-  keyFeatures?: Prisma.SortOrder
+  techStack?: Prisma.SortOrder
+  features?: Prisma.SortOrder
   challenges?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   repoFrontendUrl?: Prisma.SortOrder
   repoBackendUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
-  gallery?: Prisma.SortOrder
+  paperUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -324,27 +347,30 @@ export type ProjectOrderByWithRelationInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  images?: Prisma.ProjectImageOrderByRelationAggregateInput
   category?: Prisma.ProjectCategoryOrderByWithRelationInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  slug?: string
   AND?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   title?: Prisma.StringFilter<"Project"> | string
-  slug?: Prisma.StringNullableFilter<"Project"> | string | null
-  summary?: Prisma.StringNullableFilter<"Project"> | string | null
-  description?: Prisma.StringFilter<"Project"> | string
-  techStack?: Prisma.StringNullableListFilter<"Project">
+  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
+  shortDescription?: Prisma.StringFilter<"Project"> | string
+  fullDescription?: Prisma.StringNullableFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
-  keyFeatures?: Prisma.StringNullableListFilter<"Project">
+  techStack?: Prisma.StringNullableListFilter<"Project">
+  features?: Prisma.StringNullableListFilter<"Project">
   challenges?: Prisma.StringNullableListFilter<"Project">
+  thumbnail?: Prisma.StringNullableFilter<"Project"> | string | null
   repoFrontendUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   repoBackendUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
-  thumbnail?: Prisma.StringNullableFilter<"Project"> | string | null
-  gallery?: Prisma.StringNullableListFilter<"Project">
+  paperUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  videoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
@@ -353,24 +379,27 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  images?: Prisma.ProjectImageListRelationFilter
   category?: Prisma.XOR<Prisma.ProjectCategoryScalarRelationFilter, Prisma.ProjectCategoryWhereInput>
-}, "id">
+}, "id" | "slug">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  summary?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  techStack?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  shortDescription?: Prisma.SortOrder
+  fullDescription?: Prisma.SortOrder
   tags?: Prisma.SortOrder
-  keyFeatures?: Prisma.SortOrder
+  techStack?: Prisma.SortOrder
+  features?: Prisma.SortOrder
   challenges?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   repoFrontendUrl?: Prisma.SortOrder
   repoBackendUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
-  gallery?: Prisma.SortOrder
+  paperUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -391,17 +420,19 @@ export type ProjectScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Project"> | string
   title?: Prisma.StringWithAggregatesFilter<"Project"> | string
   slug?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
-  summary?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
-  description?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  techStack?: Prisma.StringNullableListFilter<"Project">
+  subtitle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  shortDescription?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  fullDescription?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
-  keyFeatures?: Prisma.StringNullableListFilter<"Project">
+  techStack?: Prisma.StringNullableListFilter<"Project">
+  features?: Prisma.StringNullableListFilter<"Project">
   challenges?: Prisma.StringNullableListFilter<"Project">
+  thumbnail?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   repoFrontendUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   repoBackendUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
-  thumbnail?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
-  gallery?: Prisma.StringNullableListFilter<"Project">
+  paperUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  videoUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   isPublished?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
@@ -416,17 +447,19 @@ export type ProjectCreateInput = {
   id?: string
   title: string
   slug?: string | null
-  summary?: string | null
-  description: string
-  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectCreatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
   challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
   repoFrontendUrl?: string | null
   repoBackendUrl?: string | null
   liveUrl?: string | null
-  thumbnail?: string | null
-  gallery?: Prisma.ProjectCreategalleryInput | string[]
+  paperUrl?: string | null
+  videoUrl?: string | null
   status?: $Enums.ProjectStatus
   isFeatured?: boolean
   isPublished?: boolean
@@ -434,24 +467,27 @@ export type ProjectCreateInput = {
   endDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  category: Prisma.ProjectCategoryCreateNestedOneWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  category: Prisma.ProjectCategoryCreateNestedOneWithoutProjectsInput
 }
 
 export type ProjectUncheckedCreateInput = {
   id?: string
   title: string
   slug?: string | null
-  summary?: string | null
-  description: string
-  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectCreatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
   challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
   repoFrontendUrl?: string | null
   repoBackendUrl?: string | null
   liveUrl?: string | null
-  thumbnail?: string | null
-  gallery?: Prisma.ProjectCreategalleryInput | string[]
+  paperUrl?: string | null
+  videoUrl?: string | null
   status?: $Enums.ProjectStatus
   isFeatured?: boolean
   isPublished?: boolean
@@ -460,22 +496,25 @@ export type ProjectUncheckedCreateInput = {
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -483,23 +522,26 @@ export type ProjectUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  category?: Prisma.ProjectCategoryUpdateOneRequiredWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  category?: Prisma.ProjectCategoryUpdateOneRequiredWithoutProjectsNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -508,23 +550,26 @@ export type ProjectUncheckedUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
   id?: string
   title: string
   slug?: string | null
-  summary?: string | null
-  description: string
-  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectCreatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
   challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
   repoFrontendUrl?: string | null
   repoBackendUrl?: string | null
   liveUrl?: string | null
-  thumbnail?: string | null
-  gallery?: Prisma.ProjectCreategalleryInput | string[]
+  paperUrl?: string | null
+  videoUrl?: string | null
   status?: $Enums.ProjectStatus
   isFeatured?: boolean
   isPublished?: boolean
@@ -538,17 +583,19 @@ export type ProjectCreateManyInput = {
 export type ProjectUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -561,17 +608,19 @@ export type ProjectUpdateManyMutationInput = {
 export type ProjectUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -594,17 +643,19 @@ export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  summary?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  techStack?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  shortDescription?: Prisma.SortOrder
+  fullDescription?: Prisma.SortOrder
   tags?: Prisma.SortOrder
-  keyFeatures?: Prisma.SortOrder
+  techStack?: Prisma.SortOrder
+  features?: Prisma.SortOrder
   challenges?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   repoFrontendUrl?: Prisma.SortOrder
   repoBackendUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
-  gallery?: Prisma.SortOrder
+  paperUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -619,12 +670,15 @@ export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  summary?: Prisma.SortOrder
-  description?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  shortDescription?: Prisma.SortOrder
+  fullDescription?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   repoFrontendUrl?: Prisma.SortOrder
   repoBackendUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
+  paperUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -639,12 +693,15 @@ export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  summary?: Prisma.SortOrder
-  description?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  shortDescription?: Prisma.SortOrder
+  fullDescription?: Prisma.SortOrder
+  thumbnail?: Prisma.SortOrder
   repoFrontendUrl?: Prisma.SortOrder
   repoBackendUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
+  paperUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -653,6 +710,11 @@ export type ProjectMinOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectScalarRelationFilter = {
+  is?: Prisma.ProjectWhereInput
+  isNot?: Prisma.ProjectWhereInput
 }
 
 export type ProjectListRelationFilter = {
@@ -665,23 +727,19 @@ export type ProjectOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ProjectCreatetechStackInput = {
-  set: string[]
-}
-
 export type ProjectCreatetagsInput = {
   set: string[]
 }
 
-export type ProjectCreatekeyFeaturesInput = {
+export type ProjectCreatetechStackInput = {
+  set: string[]
+}
+
+export type ProjectCreatefeaturesInput = {
   set: string[]
 }
 
 export type ProjectCreatechallengesInput = {
-  set: string[]
-}
-
-export type ProjectCreategalleryInput = {
   set: string[]
 }
 
@@ -690,27 +748,22 @@ export type NullableStringFieldUpdateOperationsInput = {
   unset?: boolean
 }
 
-export type ProjectUpdatetechStackInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
 export type ProjectUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
 }
 
-export type ProjectUpdatekeyFeaturesInput = {
+export type ProjectUpdatetechStackInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ProjectUpdatefeaturesInput = {
   set?: string[]
   push?: string | string[]
 }
 
 export type ProjectUpdatechallengesInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
-export type ProjectUpdategalleryInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -726,6 +779,20 @@ export type BoolFieldUpdateOperationsInput = {
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
   unset?: boolean
+}
+
+export type ProjectCreateNestedOneWithoutImagesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutImagesInput, Prisma.ProjectUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutImagesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutImagesInput, Prisma.ProjectUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutImagesInput
+  upsert?: Prisma.ProjectUpsertWithoutImagesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutImagesInput, Prisma.ProjectUpdateWithoutImagesInput>, Prisma.ProjectUncheckedUpdateWithoutImagesInput>
 }
 
 export type ProjectCreateNestedManyWithoutCategoryInput = {
@@ -770,21 +837,23 @@ export type ProjectUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
-export type ProjectCreateWithoutCategoryInput = {
+export type ProjectCreateWithoutImagesInput = {
   id?: string
   title: string
   slug?: string | null
-  summary?: string | null
-  description: string
-  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectCreatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
   challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
   repoFrontendUrl?: string | null
   repoBackendUrl?: string | null
   liveUrl?: string | null
-  thumbnail?: string | null
-  gallery?: Prisma.ProjectCreategalleryInput | string[]
+  paperUrl?: string | null
+  videoUrl?: string | null
   status?: $Enums.ProjectStatus
   isFeatured?: boolean
   isPublished?: boolean
@@ -792,23 +861,148 @@ export type ProjectCreateWithoutCategoryInput = {
   endDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  category: Prisma.ProjectCategoryCreateNestedOneWithoutProjectsInput
+}
+
+export type ProjectUncheckedCreateWithoutImagesInput = {
+  id?: string
+  title: string
+  slug?: string | null
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
+  tags?: Prisma.ProjectCreatetagsInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
+  challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
+  repoFrontendUrl?: string | null
+  repoBackendUrl?: string | null
+  liveUrl?: string | null
+  paperUrl?: string | null
+  videoUrl?: string | null
+  status?: $Enums.ProjectStatus
+  isFeatured?: boolean
+  isPublished?: boolean
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProjectCreateOrConnectWithoutImagesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutImagesInput, Prisma.ProjectUncheckedCreateWithoutImagesInput>
+}
+
+export type ProjectUpsertWithoutImagesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutImagesInput, Prisma.ProjectUncheckedUpdateWithoutImagesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutImagesInput, Prisma.ProjectUncheckedCreateWithoutImagesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutImagesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutImagesInput, Prisma.ProjectUncheckedUpdateWithoutImagesInput>
+}
+
+export type ProjectUpdateWithoutImagesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.ProjectUpdatetagsInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
+  challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.ProjectCategoryUpdateOneRequiredWithoutProjectsNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutImagesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.ProjectUpdatetagsInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
+  challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProjectCreateWithoutCategoryInput = {
+  id?: string
+  title: string
+  slug?: string | null
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
+  tags?: Prisma.ProjectCreatetagsInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
+  challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
+  repoFrontendUrl?: string | null
+  repoBackendUrl?: string | null
+  liveUrl?: string | null
+  paperUrl?: string | null
+  videoUrl?: string | null
+  status?: $Enums.ProjectStatus
+  isFeatured?: boolean
+  isPublished?: boolean
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutCategoryInput = {
   id?: string
   title: string
   slug?: string | null
-  summary?: string | null
-  description: string
-  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectCreatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
   challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
   repoFrontendUrl?: string | null
   repoBackendUrl?: string | null
   liveUrl?: string | null
-  thumbnail?: string | null
-  gallery?: Prisma.ProjectCreategalleryInput | string[]
+  paperUrl?: string | null
+  videoUrl?: string | null
   status?: $Enums.ProjectStatus
   isFeatured?: boolean
   isPublished?: boolean
@@ -816,6 +1010,7 @@ export type ProjectUncheckedCreateWithoutCategoryInput = {
   endDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutCategoryInput = {
@@ -850,17 +1045,19 @@ export type ProjectScalarWhereInput = {
   id?: Prisma.StringFilter<"Project"> | string
   title?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringNullableFilter<"Project"> | string | null
-  summary?: Prisma.StringNullableFilter<"Project"> | string | null
-  description?: Prisma.StringFilter<"Project"> | string
-  techStack?: Prisma.StringNullableListFilter<"Project">
+  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
+  shortDescription?: Prisma.StringFilter<"Project"> | string
+  fullDescription?: Prisma.StringNullableFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
-  keyFeatures?: Prisma.StringNullableListFilter<"Project">
+  techStack?: Prisma.StringNullableListFilter<"Project">
+  features?: Prisma.StringNullableListFilter<"Project">
   challenges?: Prisma.StringNullableListFilter<"Project">
+  thumbnail?: Prisma.StringNullableFilter<"Project"> | string | null
   repoFrontendUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   repoBackendUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
-  thumbnail?: Prisma.StringNullableFilter<"Project"> | string | null
-  gallery?: Prisma.StringNullableListFilter<"Project">
+  paperUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  videoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
@@ -875,17 +1072,19 @@ export type ProjectCreateManyCategoryInput = {
   id?: string
   title: string
   slug?: string | null
-  summary?: string | null
-  description: string
-  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  subtitle?: string | null
+  shortDescription: string
+  fullDescription?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectCreatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectCreatetechStackInput | string[]
+  features?: Prisma.ProjectCreatefeaturesInput | string[]
   challenges?: Prisma.ProjectCreatechallengesInput | string[]
+  thumbnail?: string | null
   repoFrontendUrl?: string | null
   repoBackendUrl?: string | null
   liveUrl?: string | null
-  thumbnail?: string | null
-  gallery?: Prisma.ProjectCreategalleryInput | string[]
+  paperUrl?: string | null
+  videoUrl?: string | null
   status?: $Enums.ProjectStatus
   isFeatured?: boolean
   isPublished?: boolean
@@ -898,17 +1097,19 @@ export type ProjectCreateManyCategoryInput = {
 export type ProjectUpdateWithoutCategoryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -916,22 +1117,25 @@ export type ProjectUpdateWithoutCategoryInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutCategoryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -939,22 +1143,25 @@ export type ProjectUncheckedUpdateWithoutCategoryInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutCategoryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  fullDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
-  keyFeatures?: Prisma.ProjectUpdatekeyFeaturesInput | string[]
+  techStack?: Prisma.ProjectUpdatetechStackInput | string[]
+  features?: Prisma.ProjectUpdatefeaturesInput | string[]
   challenges?: Prisma.ProjectUpdatechallengesInput | string[]
+  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoFrontendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repoBackendUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gallery?: Prisma.ProjectUpdategalleryInput | string[]
+  paperUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -964,23 +1171,54 @@ export type ProjectUncheckedUpdateManyWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ProjectCountOutputType
+ */
+
+export type ProjectCountOutputType = {
+  images: number
+}
+
+export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  images?: boolean | ProjectCountOutputTypeCountImagesArgs
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectCountOutputType
+   */
+  select?: Prisma.ProjectCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectImageWhereInput
+}
 
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
   slug?: boolean
-  summary?: boolean
-  description?: boolean
-  techStack?: boolean
+  subtitle?: boolean
+  shortDescription?: boolean
+  fullDescription?: boolean
   tags?: boolean
-  keyFeatures?: boolean
+  techStack?: boolean
+  features?: boolean
   challenges?: boolean
+  thumbnail?: boolean
   repoFrontendUrl?: boolean
   repoBackendUrl?: boolean
   liveUrl?: boolean
-  thumbnail?: boolean
-  gallery?: boolean
+  paperUrl?: boolean
+  videoUrl?: boolean
   status?: boolean
   isFeatured?: boolean
   isPublished?: boolean
@@ -989,7 +1227,9 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  images?: boolean | Prisma.Project$imagesArgs<ExtArgs>
   category?: boolean | Prisma.ProjectCategoryDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 
@@ -998,17 +1238,19 @@ export type ProjectSelectScalar = {
   id?: boolean
   title?: boolean
   slug?: boolean
-  summary?: boolean
-  description?: boolean
-  techStack?: boolean
+  subtitle?: boolean
+  shortDescription?: boolean
+  fullDescription?: boolean
   tags?: boolean
-  keyFeatures?: boolean
+  techStack?: boolean
+  features?: boolean
   challenges?: boolean
+  thumbnail?: boolean
   repoFrontendUrl?: boolean
   repoBackendUrl?: boolean
   liveUrl?: boolean
-  thumbnail?: boolean
-  gallery?: boolean
+  paperUrl?: boolean
+  videoUrl?: boolean
   status?: boolean
   isFeatured?: boolean
   isPublished?: boolean
@@ -1019,31 +1261,36 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "summary" | "description" | "techStack" | "tags" | "keyFeatures" | "challenges" | "repoFrontendUrl" | "repoBackendUrl" | "liveUrl" | "thumbnail" | "gallery" | "status" | "isFeatured" | "isPublished" | "startDate" | "endDate" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "subtitle" | "shortDescription" | "fullDescription" | "tags" | "techStack" | "features" | "challenges" | "thumbnail" | "repoFrontendUrl" | "repoBackendUrl" | "liveUrl" | "paperUrl" | "videoUrl" | "status" | "isFeatured" | "isPublished" | "startDate" | "endDate" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  images?: boolean | Prisma.Project$imagesArgs<ExtArgs>
   category?: boolean | Prisma.ProjectCategoryDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
   objects: {
+    images: Prisma.$ProjectImagePayload<ExtArgs>[]
     category: Prisma.$ProjectCategoryPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     title: string
     slug: string | null
-    summary: string | null
-    description: string
-    techStack: string[]
+    subtitle: string | null
+    shortDescription: string
+    fullDescription: string | null
     tags: string[]
-    keyFeatures: string[]
+    techStack: string[]
+    features: string[]
     challenges: string[]
+    thumbnail: string | null
     repoFrontendUrl: string | null
     repoBackendUrl: string | null
     liveUrl: string | null
-    thumbnail: string | null
-    gallery: string[]
+    paperUrl: string | null
+    videoUrl: string | null
     status: $Enums.ProjectStatus
     isFeatured: boolean
     isPublished: boolean
@@ -1415,6 +1662,7 @@ readonly fields: ProjectFieldRefs;
  */
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  images<T extends Prisma.Project$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.ProjectCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectCategoryClient<runtime.Types.Result.GetResult<Prisma.$ProjectCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1448,17 +1696,19 @@ export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'String'>
   readonly title: Prisma.FieldRef<"Project", 'String'>
   readonly slug: Prisma.FieldRef<"Project", 'String'>
-  readonly summary: Prisma.FieldRef<"Project", 'String'>
-  readonly description: Prisma.FieldRef<"Project", 'String'>
-  readonly techStack: Prisma.FieldRef<"Project", 'String[]'>
+  readonly subtitle: Prisma.FieldRef<"Project", 'String'>
+  readonly shortDescription: Prisma.FieldRef<"Project", 'String'>
+  readonly fullDescription: Prisma.FieldRef<"Project", 'String'>
   readonly tags: Prisma.FieldRef<"Project", 'String[]'>
-  readonly keyFeatures: Prisma.FieldRef<"Project", 'String[]'>
+  readonly techStack: Prisma.FieldRef<"Project", 'String[]'>
+  readonly features: Prisma.FieldRef<"Project", 'String[]'>
   readonly challenges: Prisma.FieldRef<"Project", 'String[]'>
+  readonly thumbnail: Prisma.FieldRef<"Project", 'String'>
   readonly repoFrontendUrl: Prisma.FieldRef<"Project", 'String'>
   readonly repoBackendUrl: Prisma.FieldRef<"Project", 'String'>
   readonly liveUrl: Prisma.FieldRef<"Project", 'String'>
-  readonly thumbnail: Prisma.FieldRef<"Project", 'String'>
-  readonly gallery: Prisma.FieldRef<"Project", 'String[]'>
+  readonly paperUrl: Prisma.FieldRef<"Project", 'String'>
+  readonly videoUrl: Prisma.FieldRef<"Project", 'String'>
   readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
   readonly isFeatured: Prisma.FieldRef<"Project", 'Boolean'>
   readonly isPublished: Prisma.FieldRef<"Project", 'Boolean'>
@@ -1834,6 +2084,30 @@ export type ProjectAggregateRawArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Additional options to pass to the `aggregate` command ${@link https://docs.mongodb.com/manual/reference/command/aggregate/#command-fields MongoDB Docs}.
    */
   options?: runtime.InputJsonValue
+}
+
+/**
+ * Project.images
+ */
+export type Project$imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectImage
+   */
+  select?: Prisma.ProjectImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectImage
+   */
+  omit?: Prisma.ProjectImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectImageInclude<ExtArgs> | null
+  where?: Prisma.ProjectImageWhereInput
+  orderBy?: Prisma.ProjectImageOrderByWithRelationInput | Prisma.ProjectImageOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectImageScalarFieldEnum | Prisma.ProjectImageScalarFieldEnum[]
 }
 
 /**

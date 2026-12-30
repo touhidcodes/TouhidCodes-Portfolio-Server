@@ -53,6 +53,11 @@ export type Auth = Prisma.AuthModel
  */
 export type Project = Prisma.ProjectModel
 /**
+ * Model ProjectImage
+ * 
+ */
+export type ProjectImage = Prisma.ProjectImageModel
+/**
  * Model ProjectCategory
  * 
  */
@@ -68,15 +73,45 @@ export type Skill = Prisma.SkillModel
  */
 export type SkillCategory = Prisma.SkillCategoryModel
 /**
- * Model Timeline
+ * Model Experience
  * 
  */
-export type Timeline = Prisma.TimelineModel
+export type Experience = Prisma.ExperienceModel
+/**
+ * Model ExperienceBulletPoint
+ * 
+ */
+export type ExperienceBulletPoint = Prisma.ExperienceBulletPointModel
+/**
+ * Model Academic
+ * 
+ */
+export type Academic = Prisma.AcademicModel
+/**
+ * Model AcademicImage
+ * 
+ */
+export type AcademicImage = Prisma.AcademicImageModel
+/**
+ * Model AcademicDocument
+ * 
+ */
+export type AcademicDocument = Prisma.AcademicDocumentModel
+/**
+ * Model AcademicCategory
+ * 
+ */
+export type AcademicCategory = Prisma.AcademicCategoryModel
 /**
  * Model Blog
  * 
  */
 export type Blog = Prisma.BlogModel
+/**
+ * Model BlogImage
+ * 
+ */
+export type BlogImage = Prisma.BlogImageModel
 /**
  * Model BlogCategory
  * 
@@ -87,3 +122,8 @@ export type BlogCategory = Prisma.BlogCategoryModel
  * 
  */
 export type Resume = Prisma.ResumeModel
+/**
+ * Model PortfolioSettings
+ * 
+ */
+export type PortfolioSettings = Prisma.PortfolioSettingsModel

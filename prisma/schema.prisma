@@ -26,20 +26,20 @@ model Auth {
 
 // ==================== PROJECTS ====================
 model Project {
-  id              String          @id @default(auto()) @map("_id") @db.ObjectId
-  title           String
-  slug            String?         @unique
-  subtitle        String?
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  slug             String?  @unique
+  subtitle         String?
   shortDescription String
-  fullDescription String?
-  tags            String[]        @default([])
-  techStack       String[]        @default([])
-  features        String[]        @default([])
-  challenges      String[]        @default([])
-  
+  fullDescription  String?
+  tags             String[] @default([])
+  techStack        String[] @default([])
+  features         String[] @default([])
+  challenges       String[] @default([])
+
   // Media
-  thumbnail       String?
-  images          ProjectImage[]
+  thumbnail String?
+  images    ProjectImage[]
 
   // Links
   repoFrontendUrl String?
@@ -49,65 +49,65 @@ model Project {
   videoUrl        String?
 
   // Status & Visibility
-  status          ProjectStatus   @default(COMPLETED)
-  isFeatured      Boolean         @default(false)
-  isPublished     Boolean         @default(true)
+  status      ProjectStatus @default(COMPLETED)
+  isFeatured  Boolean       @default(false)
+  isPublished Boolean       @default(true)
 
   // Timeline
-  startDate       DateTime?
-  endDate         DateTime?
+  startDate DateTime?
+  endDate   DateTime?
 
   // Relations
-  category        ProjectCategory @relation(fields: [categoryId], references: [id])
-  categoryId      String          @db.ObjectId
+  category   ProjectCategory @relation(fields: [categoryId], references: [id])
+  categoryId String          @db.ObjectId
 
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([isPublished, isFeatured, createdAt])
   @@map("projects")
 }
 
 model ProjectImage {
-  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
   url       String
   alt       String?
-  isPrimary Boolean   @default(false)
-  sortOrder Int       @default(0)
-  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  projectId String    @db.ObjectId
-  createdAt DateTime  @default(now())
+  isPrimary Boolean  @default(false)
+  sortOrder Int      @default(0)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String   @db.ObjectId
+  createdAt DateTime @default(now())
 
   @@index([projectId])
 }
 
 model ProjectCategory {
-  id        String    @id @default(auto()) @map("_id") @db.ObjectId
-  name      String    @unique
-  slug      String    @unique
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  name        String    @unique
+  slug        String    @unique
   description String?
-  icon      String?
-  projects  Project[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  icon        String?
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   @@map("projectCategories")
 }
 
 // ==================== SKILLS ====================
 model Skill {
-  id              String        @id @default(auto()) @map("_id") @db.ObjectId
-  name            String
-  slug            String        @unique
-  icon            String?
-  description     String?
-  level           SkillLevel
-  yearsOfExp      Int           @default(0)
-  category        SkillCategory @relation(fields: [categoryId], references: [id])
-  categoryId      String        @db.ObjectId
-  isVerified      Boolean       @default(false)
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  id          String        @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  slug        String        @unique
+  icon        String?
+  description String?
+  level       SkillLevel
+  yearsOfExp  Int           @default(0)
+  category    SkillCategory @relation(fields: [categoryId], references: [id])
+  categoryId  String        @db.ObjectId
+  isVerified  Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   @@map("skills")
 }
@@ -126,196 +126,196 @@ model SkillCategory {
 
 // ==================== EXPERIENCE ====================
 model Experience {
-  id              String   @id @default(auto()) @map("_id") @db.ObjectId
-  company         String
-  companySlug     String
-  position        String
-  positionSlug    String
-  location        String
-  locationType    LocationType @default(ON_SITE)
-  workMode        WorkMode     @default(FULL_TIME)
-  startDate       DateTime
-  endDate         DateTime?
-  isCurrent       Boolean    @default(false)
-  description     String?
-  bulletPoints    ExperienceBulletPoint[]
-  skills          String[]   @default([])
-  achievements    String[]   @default([])
-  responsibilities String[]  @default([])
-  tags            String[]   @default([])
-  
-  website         String?
-  industry        String?
-  companySize     String?
-  logo            String?
+  id               String                  @id @default(auto()) @map("_id") @db.ObjectId
+  company          String
+  companySlug      String
+  position         String
+  positionSlug     String
+  location         String
+  locationType     LocationType            @default(ON_SITE)
+  workMode         WorkMode                @default(FULL_TIME)
+  startDate        DateTime
+  endDate          DateTime?
+  isCurrent        Boolean                 @default(false)
+  description      String?
+  bulletPoints     ExperienceBulletPoint[]
+  skills           String[]                @default([])
+  achievements     String[]                @default([])
+  responsibilities String[]                @default([])
+  tags             String[]                @default([])
 
-  isVerified      Boolean    @default(false)
-  isPublished     Boolean    @default(true)
+  website     String?
+  industry    String?
+  companySize String?
+  logo        String?
 
-  createdAt       DateTime   @default(now())
-  updatedAt       DateTime   @updatedAt
+  isVerified  Boolean @default(false)
+  isPublished Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([companySlug, positionSlug])
   @@map("experiences")
 }
 
 model ExperienceBulletPoint {
-  id            String     @id @default(auto()) @map("_id") @db.ObjectId
-  content       String
-  sortOrder     Int        @default(0)
-  experience    Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
-  experienceId  String     @db.ObjectId
-  createdAt     DateTime   @default(now())
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  content      String
+  sortOrder    Int        @default(0)
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId String     @db.ObjectId
+  createdAt    DateTime   @default(now())
 
   @@index([experienceId])
 }
 
 // ==================== ACADEMIC (Consolidated: Research, Publications, Patents, Awards, Certifications) ====================
 model Academic {
-  id              String            @id @default(auto()) @map("_id") @db.ObjectId
-  type            AcademicType
-  title           String
-  slug            String            @unique
-  description     String?
-  content         String?
-  
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  type        AcademicType
+  title       String
+  slug        String       @unique
+  description String?
+  content     String?
+
   // Common fields
-  authors         String[]          @default([])
-  date            DateTime?
-  isPublished     Boolean           @default(true)
-  isFeatured      Boolean           @default(false)
-  
+  authors     String[]  @default([])
+  date        DateTime?
+  isPublished Boolean   @default(true)
+  isFeatured  Boolean   @default(false)
+
   // Location/Organization
-  organization    String?
-  location        String?
-  website         String?
-  
+  organization String?
+  location     String?
+  website      String?
+
   // Media
-  thumbnail       String?
-  images          AcademicImage[]
-  documents       AcademicDocument[]
-  
+  thumbnail String?
+  images    AcademicImage[]
+  documents AcademicDocument[]
+
   // Type-specific fields
   // For PATENT
   applicationNumber String?
-  patentNumber    String?
-  filingDate      DateTime?
-  publicationDate DateTime?
-  patentStatus    PatentStatus      @default(FILED)
-  assignee        String?
-  
+  patentNumber      String?
+  filingDate        DateTime?
+  publicationDate   DateTime?
+  patentStatus      PatentStatus @default(FILED)
+  assignee          String?
+
   // For PAPER/PUBLICATION
-  journal         String?
-  conference      String?
-  volume          String?
-  issue           String?
-  pages           String?
-  doi             String?           @unique
-  citationCount   Int               @default(0)
-  abstract        String?
-  
+  journal       String?
+  conference    String?
+  volume        String?
+  issue         String?
+  pages         String?
+  doi           String? @unique
+  citationCount Int     @default(0)
+  abstract      String?
+
   // For CERTIFICATION/EDUCATION
-  credentialId    String?
-  credentialUrl   String?
-  issuer          String?
-  expiryDate      DateTime?
-  grade           String?
-  resultType      ResultType?
-  fieldOfStudy    String?
-  
+  credentialId  String?
+  credentialUrl String?
+  issuer        String?
+  expiryDate    DateTime?
+  grade         String?
+  resultType    ResultType?
+  fieldOfStudy  String?
+
   // Relations
-  category        AcademicCategory? @relation(fields: [categoryId], references: [id])
-  categoryId      String?           @db.ObjectId
-  
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  category   AcademicCategory? @relation(fields: [categoryId], references: [id])
+  categoryId String?           @db.ObjectId
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("academics")
 }
 
 model AcademicImage {
-  id            String       @id @default(auto()) @map("_id") @db.ObjectId
-  url           String
-  alt           String?
-  isPrimary     Boolean      @default(false)
-  sortOrder     Int          @default(0)
-  academic      Academic     @relation(fields: [academicId], references: [id], onDelete: Cascade)
-  academicId    String       @db.ObjectId
-  createdAt     DateTime     @default(now())
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  url        String
+  alt        String?
+  isPrimary  Boolean  @default(false)
+  sortOrder  Int      @default(0)
+  academic   Academic @relation(fields: [academicId], references: [id], onDelete: Cascade)
+  academicId String   @db.ObjectId
+  createdAt  DateTime @default(now())
 
   @@index([academicId])
 }
 
 model AcademicDocument {
-  id            String       @id @default(auto()) @map("_id") @db.ObjectId
-  title         String
-  url           String
-  type          DocumentType
-  academic      Academic     @relation(fields: [academicId], references: [id], onDelete: Cascade)
-  academicId    String       @db.ObjectId
-  createdAt     DateTime     @default(now())
+  id         String       @id @default(auto()) @map("_id") @db.ObjectId
+  title      String
+  url        String
+  type       DocumentType
+  academic   Academic     @relation(fields: [academicId], references: [id], onDelete: Cascade)
+  academicId String       @db.ObjectId
+  createdAt  DateTime     @default(now())
 
   @@index([academicId])
 }
 
 model AcademicCategory {
-  id          String       @id @default(auto()) @map("_id") @db.ObjectId
-  name        String       @unique
-  slug        String       @unique
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
+  name        String     @unique
+  slug        String     @unique
   description String?
   icon        String?
   academics   Academic[]
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 
   @@map("academicCategories")
 }
 
 // ==================== BLOGS ====================
 model Blog {
-  id         String       @id @default(auto()) @map("_id") @db.ObjectId
-  title      String
-  slug       String       @unique
-  subtitle   String?
-  content    String
-  excerpt    String?
-  thumbnail  String?
-  images     BlogImage[]
+  id        String      @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  slug      String      @unique
+  subtitle  String?
+  content   String
+  excerpt   String?
+  thumbnail String?
+  images    BlogImage[]
 
   category   BlogCategory @relation(fields: [categoryId], references: [id])
   categoryId String       @db.ObjectId
 
-  tags       String[]     @default([])
-  published  Boolean      @default(false)
-  featured   Boolean      @default(false)
+  tags      String[] @default([])
+  published Boolean  @default(false)
+  featured  Boolean  @default(false)
 
-  createdAt  DateTime     @default(now())
-  updatedAt  DateTime     @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("blogs")
 }
 
 model BlogImage {
-  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
   url       String
   alt       String?
-  isPrimary Boolean    @default(false)
-  sortOrder Int        @default(0)
-  blog      Blog       @relation(fields: [blogId], references: [id], onDelete: Cascade)
-  blogId    String     @db.ObjectId
-  createdAt DateTime   @default(now())
+  isPrimary Boolean  @default(false)
+  sortOrder Int      @default(0)
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  blogId    String   @db.ObjectId
+  createdAt DateTime @default(now())
 
   @@index([blogId])
 }
 
 model BlogCategory {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  name      String   @unique
-  slug      String   @unique
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String   @unique
+  slug        String   @unique
   description String?
-  blogs     Blog[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  blogs       Blog[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@map("blogCategories")
 }
