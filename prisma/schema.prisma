@@ -8,6 +8,7 @@ generator client {
 
 datasource db {
   provider = "mongodb"
+  url      = env("DATABASE_URL")
 }
 
 // ==================== AUTHENTICATION ====================
@@ -29,8 +30,8 @@ model Project {
   title           String
   slug            String?         @unique
   subtitle        String?
-  shortDescription String         @db.Text
-  fullDescription String?         @db.Text
+  shortDescription String
+  fullDescription String?
   tags            String[]        @default([])
   techStack       String[]        @default([])
   features        String[]        @default([])
@@ -63,7 +64,7 @@ model Project {
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 
-  @@index([slug])
+  @@index([isPublished, isFeatured, createdAt])
   @@map("projects")
 }
 
@@ -99,7 +100,7 @@ model Skill {
   name            String
   slug            String        @unique
   icon            String?
-  description     String?       @db.Text
+  description     String?
   level           SkillLevel
   yearsOfExp      Int           @default(0)
   category        SkillCategory @relation(fields: [categoryId], references: [id])
@@ -127,16 +128,16 @@ model SkillCategory {
 model Experience {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
   company         String
-  companySlug     String   @unique
+  companySlug     String
   position        String
-  positionSlug    String   @unique
+  positionSlug    String
   location        String
   locationType    LocationType @default(ON_SITE)
   workMode        WorkMode     @default(FULL_TIME)
   startDate       DateTime
   endDate         DateTime?
   isCurrent       Boolean    @default(false)
-  description     String?    @db.Text
+  description     String?
   bulletPoints    ExperienceBulletPoint[]
   skills          String[]   @default([])
   achievements    String[]   @default([])
@@ -154,12 +155,13 @@ model Experience {
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
 
+  @@index([companySlug, positionSlug])
   @@map("experiences")
 }
 
 model ExperienceBulletPoint {
   id            String     @id @default(auto()) @map("_id") @db.ObjectId
-  content       String     @db.Text
+  content       String
   sortOrder     Int        @default(0)
   experience    Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId  String     @db.ObjectId
@@ -174,8 +176,8 @@ model Academic {
   type            AcademicType
   title           String
   slug            String            @unique
-  description     String?           @db.Text
-  content         String?           @db.Text // For detailed content
+  description     String?
+  content         String?
   
   // Common fields
   authors         String[]          @default([])
@@ -210,7 +212,7 @@ model Academic {
   pages           String?
   doi             String?           @unique
   citationCount   Int               @default(0)
-  abstract        String?           @db.Text
+  abstract        String?
   
   // For CERTIFICATION/EDUCATION
   credentialId    String?
@@ -275,8 +277,8 @@ model Blog {
   title      String
   slug       String       @unique
   subtitle   String?
-  content    String       @db.Text
-  excerpt    String?      @db.Text
+  content    String
+  excerpt    String?
   thumbnail  String?
   images     BlogImage[]
 
