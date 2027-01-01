@@ -1,5 +1,6 @@
+import type { z } from "zod";
+import { skillValidationSchemas } from "./skill.validation";
 import { slugify } from "../../utils/slugGenerator";
-import { Skill } from "../../../../generated/prisma/client";
 import { TGroupedSkills } from "../../interfaces/common";
 import { prisma } from "../../lib/prisma";
 
@@ -46,14 +47,14 @@ const getGroupedSkills = async () => {
   return groupedSkills;
 };
 
-const createSkill = async (skillData: Skill) => {
+const createSkill = async (skillData: z.output<typeof skillValidationSchemas.createSkillSchema>["body"]) => {
   const result = await prisma.skill.create({
     data: { ...skillData, slug: skillData.slug || slugify(skillData.name) },
   });
   return result;
 };
 
-const updateSkill = async (skillId: string, skillData: Partial<Skill>) => {
+const updateSkill = async (skillId: string, skillData: z.output<typeof skillValidationSchemas.updateSkillSchema>["body"]) => {
   const { categoryId, ...data } = skillData;
 
   const result = await prisma.skill.update({

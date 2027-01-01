@@ -1,8 +1,9 @@
+import type { z } from "zod";
+import { skillCategoryValidationSchemas } from "./skillCategory.validation";
 import { slugify } from "../../utils/slugGenerator";
-import { SkillCategory } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 
-const createSkillCategory = async (categoryData: SkillCategory) => {
+const createSkillCategory = async (categoryData: z.output<typeof skillCategoryValidationSchemas.createSkillCategorySchema>["body"]) => {
   const result = await prisma.skillCategory.create({
     data: { ...categoryData, slug: categoryData.slug || slugify(categoryData.name) },
   });

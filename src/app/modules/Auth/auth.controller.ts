@@ -1,10 +1,11 @@
+import { AuthValidation } from "./auth.validation";
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
 import { authServices } from "./auth.service";
 
 const loginUser = catchAsync(async (req, res) => {
-  const result = await authServices.loginUser(req.body);
+  const result = await authServices.loginUser(AuthValidation.loginZodSchema.parse({ body: req.body }).body);
 
   const { refreshToken } = result;
 
@@ -27,7 +28,7 @@ const loginUser = catchAsync(async (req, res) => {
 });
 
 const refreshToken = catchAsync(async (req, res) => {
-  const { refreshToken } = req.cookies;
+  const { refreshToken } = AuthValidation.refreshTokenZodSchema.parse({ cookies: req.cookies }).cookies;
 
   const result = await authServices.refreshToken(refreshToken);
 
@@ -41,7 +42,7 @@ const refreshToken = catchAsync(async (req, res) => {
 
 const changePassword = catchAsync(async (req, res) => {
   const { userId } = req.user;
-  const { ...passwordData } = req.body;
+  const { body: passwordData } = AuthValidation.changePasswordZodSchema.parse({ body: req.body });
 
   await authServices.changePassword(userId, passwordData);
 

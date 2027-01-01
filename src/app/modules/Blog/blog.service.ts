@@ -1,3 +1,5 @@
+import type { z } from "zod";
+import { blogValidationSchemas } from "./blog.validation";
 import { slugify } from "../../utils/slugGenerator";
 import { Blog } from "../../../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
@@ -28,19 +30,19 @@ const getBlogById = async (blogId: string): Promise<Blog | null> => {
   return result;
 };
 
-const createBlog = async (blogData: Blog) => {
+const createBlog = async (blogData: z.output<typeof blogValidationSchemas.createBlogSchema>["body"]) => {
   const { categoryId, ...data } = blogData;
-  data.slug ||= slugify(data.title);
+  const slug = data.slug || slugify(data.title) || "post";
   const result = await prisma.blog.create({
     data: {
-      ...data,
+      ...data, slug,
       category: { connect: { id: categoryId } },
     },
   });
   return result;
 };
 
-const updateBlog = async (blogId: string, blogData: Partial<Blog>) => {
+const updateBlog = async (blogId: string, blogData: z.output<typeof blogValidationSchemas.updateBlogSchema>["body"]) => {
   const { categoryId, ...data } = blogData;
   const result = await prisma.blog.update({
     where: {

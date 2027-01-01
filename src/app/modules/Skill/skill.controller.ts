@@ -1,3 +1,5 @@
+import { objectId } from "../../utils/resourceRoutes";
+import { skillValidationSchemas } from "./skill.validation";
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
@@ -23,7 +25,7 @@ const getGroupedSkills = catchAsync(async (req, res) => {
 });
 
 const createSkill = catchAsync(async (req, res) => {
-  const result = await skillServices.createSkill(req.body);
+  const result = await skillServices.createSkill(skillValidationSchemas.createSkillSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
     success: true,
@@ -33,8 +35,8 @@ const createSkill = catchAsync(async (req, res) => {
 });
 
 const updateSkill = catchAsync(async (req, res) => {
-  const { skillId } = req.params;
-  const result = await skillServices.updateSkill(skillId, req.body);
+  const skillId = objectId.parse(req.params.skillId);
+  const result = await skillServices.updateSkill(skillId, skillValidationSchemas.updateSkillSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -44,7 +46,7 @@ const updateSkill = catchAsync(async (req, res) => {
 });
 
 const deleteSkill = catchAsync(async (req, res) => {
-  const { skillId } = req.params;
+  const skillId = objectId.parse(req.params.skillId);
   const result = await skillServices.deleteSkill(skillId);
   sendResponse(res, {
     statusCode: httpStatus.OK,

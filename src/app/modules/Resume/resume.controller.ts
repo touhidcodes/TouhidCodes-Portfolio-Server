@@ -1,10 +1,11 @@
+import { resumeValidationSchemas } from "./resume.validation";
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
 import { resumeServices } from "./resume.service";
 
 const createOrUpdateResume = catchAsync(async (req, res) => {
-  const result = await resumeServices.createOrUpdateResume(req.body);
+  const result = await resumeServices.createOrUpdateResume(resumeValidationSchemas.createOrUpdateResumeSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,

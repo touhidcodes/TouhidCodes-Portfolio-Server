@@ -1,7 +1,8 @@
-import { Resume } from "../../../../generated/prisma/client";
+import type { z } from "zod";
+import { resumeValidationSchemas } from "./resume.validation";
 import { prisma } from "../../lib/prisma";
 
-const createOrUpdateResume = async (resumeData: Resume) => {
+const createOrUpdateResume = async (resumeData: z.output<typeof resumeValidationSchemas.createOrUpdateResumeSchema>["body"]) => {
   await prisma.resume.deleteMany({});
 
   const result = await prisma.resume.create({

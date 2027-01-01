@@ -6,7 +6,9 @@ const createOrUpdateResumeSchema = z.object({
       .string({
         required_error: "Resume url is required",
       })
-      .min(1, "Resume url cannot be empty"),
+      .url().trim(),
+    title: z.string().trim().min(1).optional(),
+    version: z.string().trim().min(1).optional(),
   }),
 });
 

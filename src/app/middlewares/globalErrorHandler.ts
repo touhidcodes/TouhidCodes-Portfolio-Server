@@ -1,25 +1,36 @@
-import { NextFunction, Request, Response } from "express";
-import httpStatus from "http-status";
+import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
+import { Prisma } from "../../../generated/prisma/client";
+import APIError from "../errors/APIError";
 
-const globalErrorHandler = (
-  err: any,
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  let message = err.message || "Something went wrong!";
+const globalErrorHandler: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
+  if (error instanceof ZodError) {
+    res.status(400).json({
+      success: false,
+      message: error.issues[0]?.message ?? "Invalid request",
+      errorDetails: error.issues,
+    });
+    return;
+  }
 
-  if (err instanceof ZodError) {
-    message = err.issues[0].message;
-  } else if (err.name === "TokenExpiredError") {
+  let status = 500;
+  let message = "Something went wrong!";
+  if (error instanceof APIError) {
+    status = error.statusCode;
+    message = error.message;
+  } else if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2025") {
+      status = 404;
+      message = "Resource not found";
+    } else if (error.code === "P2002") {
+      status = 409;
+      message = "A record with that unique value already exists";
+    }
+  } else if (error instanceof Error && error.name === "TokenExpiredError") {
+    status = 401;
     message = "Unauthorized Access!";
   }
-  res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
-    success: false,
-    message,
-    errorDetails: err,
-  });
+  res.status(status).json({ success: false, message });
 };
 
 export default globalErrorHandler;

@@ -1,3 +1,5 @@
+import { objectId } from "../../utils/resourceRoutes";
+import { blogValidationSchemas } from "./blog.validation";
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
@@ -16,7 +18,7 @@ const getBlogs = catchAsync(async (req, res) => {
 });
 
 const getBlogById = catchAsync(async (req, res) => {
-  const { blogId } = req.params;
+  const blogId = objectId.parse(req.params.blogId);
   const result = await blogServices.getBlogById(blogId);
   sendResponse(res, {
     statusCode: httpStatus.OK,
@@ -27,7 +29,7 @@ const getBlogById = catchAsync(async (req, res) => {
 });
 
 const createBlog = catchAsync(async (req, res) => {
-  const result = await blogServices.createBlog(req.body);
+  const result = await blogServices.createBlog(blogValidationSchemas.createBlogSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
     success: true,
@@ -37,8 +39,8 @@ const createBlog = catchAsync(async (req, res) => {
 });
 
 const updateBlog = catchAsync(async (req, res) => {
-  const { blogId } = req.params;
-  const result = await blogServices.updateBlog(blogId, req.body);
+  const blogId = objectId.parse(req.params.blogId);
+  const result = await blogServices.updateBlog(blogId, blogValidationSchemas.updateBlogSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -48,7 +50,7 @@ const updateBlog = catchAsync(async (req, res) => {
 });
 
 const deleteBlog = catchAsync(async (req, res) => {
-  const { blogId } = req.params;
+  const blogId = objectId.parse(req.params.blogId);
   const result = await blogServices.deleteBlog(blogId);
   sendResponse(res, {
     statusCode: httpStatus.OK,

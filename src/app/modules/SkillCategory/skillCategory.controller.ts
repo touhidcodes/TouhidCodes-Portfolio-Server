@@ -1,10 +1,12 @@
+import { objectId } from "../../utils/resourceRoutes";
+import { skillCategoryValidationSchemas } from "./skillCategory.validation";
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
 import { skillCategoryServices } from "./skillCategory.service";
 
 const createSkillCategory = catchAsync(async (req, res) => {
-  const result = await skillCategoryServices.createSkillCategory(req.body);
+  const result = await skillCategoryServices.createSkillCategory(skillCategoryValidationSchemas.createSkillCategorySchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
     success: true,
@@ -24,7 +26,7 @@ const getSkillCategories = catchAsync(async (req, res) => {
 });
 
 const deleteSkillCategory = catchAsync(async (req, res) => {
-  const { categoryId } = req.params;
+  const categoryId = objectId.parse(req.params.categoryId);
   const result = await skillCategoryServices.deleteSkillCategory(categoryId);
   sendResponse(res, {
     statusCode: httpStatus.OK,

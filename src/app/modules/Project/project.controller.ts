@@ -1,3 +1,5 @@
+import { objectId } from "../../utils/resourceRoutes";
+import { projectValidationSchemas } from "./project.validation";
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
@@ -14,7 +16,7 @@ const getProjects = catchAsync(async (req, res) => {
 });
 
 const getProjectById = catchAsync(async (req, res) => {
-  const { projectId } = req.params;
+  const projectId = objectId.parse(req.params.projectId);
   const result = await projectServices.getProjectById(projectId);
   sendResponse(res, {
     statusCode: httpStatus.OK,
@@ -25,7 +27,7 @@ const getProjectById = catchAsync(async (req, res) => {
 });
 
 const createProject = catchAsync(async (req, res) => {
-  const result = await projectServices.createProject(req.body);
+  const result = await projectServices.createProject(projectValidationSchemas.createProjectSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
     success: true,
@@ -35,8 +37,8 @@ const createProject = catchAsync(async (req, res) => {
 });
 
 const updateProject = catchAsync(async (req, res) => {
-  const { projectId } = req.params;
-  const result = await projectServices.updateProject(projectId, req.body);
+  const projectId = objectId.parse(req.params.projectId);
+  const result = await projectServices.updateProject(projectId, projectValidationSchemas.updateProjectSchema.parse({ body: req.body }).body);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -46,7 +48,7 @@ const updateProject = catchAsync(async (req, res) => {
 });
 
 const deleteProject = catchAsync(async (req, res) => {
-  const { projectId } = req.params;
+  const projectId = objectId.parse(req.params.projectId);
   const result = await projectServices.deleteProject(projectId);
   sendResponse(res, {
     statusCode: httpStatus.OK,

@@ -1,8 +1,7 @@
 import { ProjectStatus } from "../../../../generated/prisma/enums";
-import {
-  TProjectPayload,
-  UpdateProjectPayload,
-} from "../../interfaces/project";
+import type { z } from "zod";
+import type { Prisma } from "../../../../generated/prisma/client";
+import { createProjectSchema, updateProjectSchema } from "./project.validation";
 import { prisma } from "../../lib/prisma";
 import { generateUniqueSlug } from "../../utils/slugGenerator";
 
@@ -31,7 +30,7 @@ const getProjectBySlug = async (slug: string) => {
 };
 
 // CREATE (NO NORMALIZATION)
-const createProject = async (payload: TProjectPayload) => {
+const createProject = async (payload: z.output<typeof createProjectSchema>["body"]) => {
   const { categoryId, title, ...rest } = payload;
 
   if (!title?.trim()) throw new Error("Title is required");
@@ -54,7 +53,7 @@ const createProject = async (payload: TProjectPayload) => {
       challenges: rest.challenges ?? [],
       images: { create: (rest.gallery ?? []).map((url, sortOrder) => ({ url, sortOrder })) },
 
-      status: (rest.status as ProjectStatus) ?? ProjectStatus.COMPLETED,
+      status: rest.status ?? ProjectStatus.COMPLETED,
       repoFrontendUrl: rest.repoFrontendUrl, repoBackendUrl: rest.repoBackendUrl, liveUrl: rest.liveUrl, thumbnail: rest.thumbnail, startDate: rest.startDate, endDate: rest.endDate,
       isFeatured: rest.isFeatured ?? false,
       isPublished: rest.isPublished ?? true,
@@ -68,7 +67,7 @@ const createProject = async (payload: TProjectPayload) => {
 };
 
 // UPDATE (ONLY SLUG + DIRECT DATA)
-const updateProject = async (id: string, payload: UpdateProjectPayload) => {
+const updateProject = async (id: string, payload: z.output<typeof updateProjectSchema>["body"]) => {
   const existing = await prisma.project.findUnique({
     where: { id },
     select: { title: true },
@@ -76,10 +75,14 @@ const updateProject = async (id: string, payload: UpdateProjectPayload) => {
 
   if (!existing) throw new Error("Project not found");
 
-  const { categoryId, title, ...rest } = payload;
+  const { categoryId, title, description, summary, keyFeatures, gallery, ...rest } = payload;
 
-  const updateData: any = {
+  const updateData: Prisma.ProjectUpdateInput = {
     ...rest,
+    fullDescription: description,
+    shortDescription: summary,
+    features: keyFeatures,
+    images: gallery ? { deleteMany: {}, create: gallery.map((url, sortOrder) => ({ url, sortOrder })) } : undefined,
   };
 
   // slug regeneration
