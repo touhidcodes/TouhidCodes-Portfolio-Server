@@ -6,6 +6,7 @@ import { prisma } from "../../lib/prisma";
 
 const getBlogs = async () => {
   const result = await prisma.blog.findMany({
+    where: { published: true },
     orderBy: { createdAt: "desc" },
     include: {
       category: true,
@@ -21,6 +22,7 @@ const getBlogById = async (blogId: string): Promise<Blog | null> => {
   const result = await prisma.blog.findUnique({
     where: {
       id: blogId,
+      published: true,
     },
     include: {
       category: true,

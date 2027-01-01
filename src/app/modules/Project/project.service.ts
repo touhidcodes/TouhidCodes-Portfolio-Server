@@ -8,6 +8,7 @@ import { generateUniqueSlug } from "../../utils/slugGenerator";
 // GET ALL
 const getProjects = async () => {
   return prisma.project.findMany({
+    where: { isPublished: true },
     orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
     include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
@@ -16,7 +17,7 @@ const getProjects = async () => {
 // GET BY ID
 const getProjectById = async (id: string) => {
   return prisma.project.findUnique({
-    where: { id },
+    where: { id, isPublished: true },
     include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };
@@ -24,7 +25,7 @@ const getProjectById = async (id: string) => {
 // GET BY SLUG
 const getProjectBySlug = async (slug: string) => {
   return prisma.project.findFirst({
-    where: { slug },
+    where: { slug, isPublished: true },
     include: { category: true, images: { orderBy: { sortOrder: "asc" } } },
   });
 };

@@ -528,7 +528,6 @@ export type AcademicOrderByWithRelationInput = {
 export type AcademicWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   slug?: string
-  doi?: string
   AND?: Prisma.AcademicWhereInput | Prisma.AcademicWhereInput[]
   OR?: Prisma.AcademicWhereInput[]
   NOT?: Prisma.AcademicWhereInput | Prisma.AcademicWhereInput[]
@@ -555,6 +554,7 @@ export type AcademicWhereUniqueInput = Prisma.AtLeast<{
   volume?: Prisma.StringNullableFilter<"Academic"> | string | null
   issue?: Prisma.StringNullableFilter<"Academic"> | string | null
   pages?: Prisma.StringNullableFilter<"Academic"> | string | null
+  doi?: Prisma.StringNullableFilter<"Academic"> | string | null
   citationCount?: Prisma.IntFilter<"Academic"> | number
   abstract?: Prisma.StringNullableFilter<"Academic"> | string | null
   credentialId?: Prisma.StringNullableFilter<"Academic"> | string | null
@@ -570,7 +570,7 @@ export type AcademicWhereUniqueInput = Prisma.AtLeast<{
   images?: Prisma.AcademicImageListRelationFilter
   documents?: Prisma.AcademicDocumentListRelationFilter
   category?: Prisma.XOR<Prisma.AcademicCategoryNullableScalarRelationFilter, Prisma.AcademicCategoryWhereInput> | null
-}, "id" | "slug" | "doi">
+}, "id" | "slug">
 
 export type AcademicOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

@@ -3,17 +3,19 @@ import { resumeValidationSchemas } from "./resume.validation";
 import { prisma } from "../../lib/prisma";
 
 const createOrUpdateResume = async (resumeData: z.output<typeof resumeValidationSchemas.createOrUpdateResumeSchema>["body"]) => {
-  await prisma.resume.deleteMany({});
-
-  const result = await prisma.resume.create({
-    data: resumeData,
+  return prisma.$transaction(async (transaction) => {
+    await transaction.resume.updateMany({ where: { isCurrent: true }, data: { isCurrent: false } });
+    return transaction.resume.upsert({
+      where: { url: resumeData.url },
+      create: { ...resumeData, isCurrent: true },
+      update: { ...resumeData, isCurrent: true },
+    });
   });
-
-  return result;
 };
 
 const getResumeUrl = async () => {
   const resume = await prisma.resume.findFirst({
+    where: { isCurrent: true },
     orderBy: {
       createdAt: "desc",
     },

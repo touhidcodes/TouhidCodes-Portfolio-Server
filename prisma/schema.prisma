@@ -210,7 +210,7 @@ model Academic {
   volume        String?
   issue         String?
   pages         String?
-  doi           String? @unique
+  doi           String?
   citationCount Int     @default(0)
   abstract      String?
 

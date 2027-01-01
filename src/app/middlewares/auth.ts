@@ -9,7 +9,8 @@ import { prisma } from "../lib/prisma";
 const auth = () => {
   return catchAsync(async (req, res, next) => {
     try {
-      const token = req.headers.authorization as string;
+      const header = req.headers.authorization;
+      const token = header?.replace(/^Bearer\s+/i, "");
 
       if (!token) {
         throw new APIError(httpStatus.UNAUTHORIZED, "Unauthorized Access!");
@@ -36,10 +37,7 @@ const auth = () => {
 
       req.user = decodedUser;
 
-      if (
-        decodedUser.username == `"${config.admin.username}"` ||
-        decodedUser.email == `"${config.admin.email}"`
-      ) {
+      if (user.role !== "ADMIN") {
         throw new APIError(httpStatus.FORBIDDEN, "Forbidden!");
       }
       next();

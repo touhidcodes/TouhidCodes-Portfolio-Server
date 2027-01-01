@@ -1,3 +1,4 @@
+import auth from "../../middlewares/auth";
 import express from "express";
 import { authControllers } from "./auth.controller";
 import validateRequest from "../../middlewares/validateRequest";
@@ -11,6 +12,7 @@ router.post("/refresh-token", authControllers.refreshToken);
 
 router.post(
   "/change-password",
+  auth(),
   validateRequest(AuthValidation.changePasswordZodSchema),
   authControllers.changePassword
 );
